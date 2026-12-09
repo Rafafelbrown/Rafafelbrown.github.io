@@ -1,13 +1,13 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Rafael Brown | Ciência de Dados & Machine Learning</title>
-  <meta name="description" content="Portfólio de Rafael Mascarenhas Brown de Andrade — estudante de Ciência de Dados no UniCEUB, Brasília. Analista de dados em formação, apaixonado por IA e Machine Learning." />
+  <title>Rafael Brown | Ciência de Dados, BI, ML & IA Generativa</title>
+  <meta name="description" content="Portfólio de Rafael Mascarenhas Brown de Andrade — Ciência de Dados e Machine Learning (UniCEUB), Estagiário de Ciência e Análise de Dados na Ouvidoria Parlamentar da Câmara dos Deputados. Python, SQL, Power BI, ML, RAG e NLP." />
   <meta name="author" content="Rafael Mascarenhas Brown de Andrade" />
-  <meta property="og:title" content="Rafael Brown | Ciência de Dados" />
-  <meta property="og:description" content="Analista de Dados em formação | Python · SQL · Machine Learning · Power BI" />
+  <meta property="og:title" content="Rafael Brown | Ciência de Dados, BI, ML & IA Generativa" />
+  <meta property="og:description" content="Analista de Dados Júnior · Analista de BI Júnior · Cientista de Dados Júnior | Python · SQL · Power BI · ML · RAG & NLP" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://rafafelbrown.github.io" />
   <meta property="og:image" content="https://rafafelbrown.github.io/foto.jpg" />
@@ -15,634 +15,869 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=REM:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 </head>
 <body>
 
+<div class="bg-canvas" aria-hidden="true"></div>
+
 <!-- NAVBAR -->
 <nav id="navbar">
-  <span class="nav-logo">RB<span style="color:var(--cyan)">.</span></span>
-  <ul class="nav-links" id="nav-links">
-    <li><a href="#about">Sobre</a></li>
-    <li><a href="#skills">Skills</a></li>
-    <li><a href="#projects">Projetos</a></li>
-    <li><a href="#education">Formação</a></li>
-    <li><a href="#contact">Contato</a></li>
-  </ul>
-  <div class="language-switcher" aria-label="Idioma da página">
-    <button type="button" class="language-btn active" data-language="pt-BR" aria-label="Português">PT</button>
-    <button type="button" class="language-btn" data-language="en" aria-label="English">EN</button>
-    <button type="button" class="language-btn" data-language="es" aria-label="Español">ES</button>
+  <div class="nav-inner">
+    <a href="#hero" class="nav-logo" aria-label="Rafael Brown — Início">
+      <span class="nav-logo-mark">RB</span>
+      <span>Rafael Brown</span>
+    </a>
+
+    <ul class="nav-links" id="nav-links">
+      <li><a href="#experience" data-i18n="nav.experience">Experiência</a></li>
+      <li><a href="#about" data-i18n="nav.about">Sobre</a></li>
+      <li><a href="#skills" data-i18n="nav.skills">Skills</a></li>
+      <li><a href="#projects" data-i18n="nav.projects">Projetos</a></li>
+      <li><a href="#education" data-i18n="nav.education">Formação</a></li>
+      <li><a href="#contact" data-i18n="nav.contact">Contato</a></li>
+    </ul>
+
+    <div class="nav-actions">
+      <div class="language-switcher" aria-label="Idioma da página">
+        <button type="button" class="language-btn active" data-language="pt-BR" aria-label="Português">PT</button>
+        <button type="button" class="language-btn" data-language="en" aria-label="English">EN</button>
+        <button type="button" class="language-btn" data-language="es" aria-label="Español">ES</button>
+      </div>
+      <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Alternar tema claro/escuro" title="Alternar tema">
+        <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+      </button>
+      <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Abrir menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
   </div>
-  <button class="nav-toggle" id="nav-toggle" aria-label="Abrir menu">
-    <span></span><span></span><span></span>
-  </button>
 </nav>
 
-<!-- HERO -->
-<section id="hero">
-  <div class="hero-inner">
-    <div class="hero-content">
-      <!-- ✏️ EDITAR: Status atual (ex: "Estagiário na Empresa camara dos deputados ", "Formado em 2026", "Disponível para vagas CLT") -->
-      <div class="hero-badge" id="hero-badge">
-        <span></span> Estagiário na Câmara dos Deputados · Brasília, DF
+<main>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="container">
+      <div class="hero-grid">
+        <div class="hero-content">
+          <div class="status-pill">
+            <span class="status-dot"></span>
+            <span data-i18n="hero.badge">Estagiário na Câmara dos Deputados · Disponível em Jan/2027</span>
+          </div>
+
+          <h1 class="hero-name">
+            Rafael <span class="gradient-text">Brown</span>
+          </h1>
+
+          <div class="typewriter-row">
+            <span class="typewriter-prefix">&gt;_</span>
+            <span id="typewriter"></span>
+          </div>
+
+          <p class="hero-desc" data-i18n-html="hero.desc">
+            Estagiário de <strong>Ciência e Análise de Dados</strong> na Ouvidoria Parlamentar da Câmara dos Deputados
+            e graduando em <strong>Ciência de Dados e Machine Learning</strong> pelo UniCEUB (2026). Transformo dados
+            brutos em dashboards executivos, pipelines de dados, modelos preditivos e soluções com <strong>RAG &amp; NLP</strong> — <strong>disponível para vagas Júnior a partir de janeiro</strong>.
+          </p>
+
+          <div class="hero-cta-row">
+            <a href="#projects" class="btn btn-primary">
+              <span data-i18n="hero.ctaProjects">Explorar projetos</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+            <a href="cv-rafael-brown.pdf" id="cv-download-btn" class="btn btn-secondary" download>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+              <span data-i18n="hero.ctaCv">Baixar CV (PDF)</span>
+            </a>
+            <a href="#contact" class="btn btn-ghost" data-i18n="hero.ctaContact">Entrar em contato</a>
+          </div>
+
+          <div class="hero-socials">
+            <a href="https://github.com/Rafafelbrown" target="_blank" rel="noopener" class="hero-social-link">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+              <span>github.com/Rafafelbrown</span>
+            </a>
+            <a href="https://www.linkedin.com/in/rafael-brown" target="_blank" rel="noopener" class="hero-social-link">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
+              <span>linkedin.com/in/rafael-brown</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Profile Showcase Card -->
+        <aside class="profile-card">
+          <div class="profile-photo-frame">
+            <img src="foto.jpg" alt="Rafael Mascarenhas Brown de Andrade — Ciência de Dados e BI" />
+            <div class="profile-award-chip">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+              <span data-i18n="profile.award">Prêmio Destaque em Inovação · UniCEUB</span>
+            </div>
+          </div>
+
+          <div class="profile-meta-list">
+            <div class="profile-meta-item">
+              <span class="profile-meta-label">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="7" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+                <span data-i18n="profile.currentLabel">Atuação atual</span>
+              </span>
+              <span class="profile-meta-value" data-i18n="profile.currentValue">Câmara dos Deputados</span>
+            </div>
+            <div class="profile-meta-item">
+              <span class="profile-meta-label">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                <span data-i18n="profile.locationLabel">Localização</span>
+              </span>
+              <span class="profile-meta-value" data-i18n="profile.locationValue">Brasília, DF</span>
+            </div>
+            <div class="profile-meta-item">
+              <span class="profile-meta-label">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>
+                <span data-i18n="profile.availLabel">Disponibilidade</span>
+              </span>
+              <span class="profile-meta-value highlight" data-i18n="profile.availValue">Júnior · Jan/2027</span>
+            </div>
+          </div>
+        </aside>
       </div>
-      <h1 class="hero-name">
-        Rafael<br><span class="gradient-text">Brown</span>
-      </h1>
-      <div class="typewriter-wrap">
-        <span id="typewriter"></span>
-      </div>
-      <!-- ✏️ EDITAR: Frase principal de apresentação -->
-      <p class="hero-desc">
-        Estagiário na Câmara dos Deputados e estudante de Ciência de Dados e Machine Learning
-        no CEUB, aplicando Python, SQL, Power BI e análise de dados em projetos acadêmicos e profissionais.
-      </p>
-      <div class="hero-btns">
-        <a href="#projects" class="btn-primary">Ver meus projetos ↓</a>
-        <a href="cv-rafael-brown.pdf" class="btn-outline" download>Baixar CV ↓</a>
-        <a href="#contact" class="btn-outline">Entrar em contato</a>
+
+      <!-- KPI Strip -->
+      <div class="kpi-strip fade-in">
+        <div class="kpi-card">
+          <div class="kpi-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5V19A9 3 0 0 0 21 19V5"/><path d="M3 12A9 3 0 0 0 21 12"/></svg>
+          </div>
+          <div>
+            <div class="kpi-num">100k+</div>
+            <div class="kpi-label" data-i18n="kpi.records">Registros em pipelines &amp; BI</div>
+          </div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-icon blue">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg>
+          </div>
+          <div>
+            <div class="kpi-num">87%</div>
+            <div class="kpi-label" data-i18n="kpi.accuracy">Acurácia em modelos ML</div>
+          </div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-icon gold">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+          </div>
+          <div>
+            <div class="kpi-num">76</div>
+            <div class="kpi-label" data-i18n="kpi.award">Testes Pytest · MotoAR</div>
+          </div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+          </div>
+          <div>
+            <div class="kpi-num">18+</div>
+            <div class="kpi-label" data-i18n="kpi.certs">Certificações &amp; cursos</div>
+          </div>
+        </div>
       </div>
     </div>
-    <div class="hero-photo-wrap">
-      <div class="hero-photo-ring">
-        <img
-          src="foto.jpg"
-          alt="Rafael Brown — Estudante de Ciência de Dados"
-        />
-      </div>
-    </div>
-  </div>
-</section>
+  </section>
 
-<!-- SOBRE MIM -->
-<section id="about">
-  <div class="container">
-    <div class="section-header fade-in">
-      <div class="section-tag">Quem sou eu</div>
-      <h2 class="section-title">Sobre <span class="gradient-text">Mim</span></h2>
-    </div>
-    <div class="about-grid">
-      <div class="about-text fade-in">
-        <!-- ✏️ EDITAR: Parágrafo 1 — apresentação geral. Ao se formar, mude "Graduando" para "Graduado" e "conclusão prevista" para "Formado em" -->
-        <p>
-          Olá! Sou <strong>Rafael Mascarenhas Brown de Andrade</strong>, de Brasília – DF.
-          Graduando em <strong>Ciência de Dados e Machine Learning</strong> no UniCEUB,
-          com conclusão prevista para <strong>2026</strong>.
-        </p>
-    
-        <!-- ✏️ EDITAR: Parágrafo 2 — experiência atual -->
-        <p>
-          Atualmente sou <strong>Estagiário na Câmara dos Deputados</strong>, onde amplio minha experiência
-          profissional e conheço os processos, sistemas e soluções corporativas do Poder Legislativo.
-          Meu objetivo é evoluir em análise e engenharia de dados, contribuindo com soluções baseadas em evidências.
-        </p>
-        <!-- ✏️ EDITAR: Parágrafo 3 — suas conquistas técnicas. Atualize quando tiver novos projetos ou métricas -->
-        <p>
-          Tenho experiência prática em <strong>Python, SQL, R e Power BI</strong>, aplicando
-          esses conhecimentos em projetos reais: desde dashboards com datasets de
-          <strong>+50.000 registros</strong> até modelos de Machine Learning com
-          <strong>87% de acurácia</strong>. Estou aprofundando meus estudos em
-          algoritmos avançados de <strong>Deep Learning</strong> e desenvolvimento de
-          aplicações de dados com FastAPI e Streamlit.
-        </p>
-        <!-- ✏️ EDITAR: Parágrafo 4 — personalidade e motivação -->
-        <p>
-          Sou movido pela curiosidade e pelo impacto real que dados podem gerar em decisões
-          estratégicas. Nos meus momentos livres, exploro ferramentas de visualização como
-          Plotly e leio sobre empreendedorismo — porque minha visão vai além de analisar
-          dados: quero construir soluções com eles.
-        </p>
-        
-        
-        <!-- ✏️ EDITAR: Cards de estatísticas — atualize os números conforme evolui -->
-        <div class="about-stats">
-          <div class="stat-card">
-            <!-- ✏️ Atualize ao completar novos cursos -->
-            <div class="num">18+</div>
-            <div class="label">Cursos certificados</div>
-          </div>
-          <div class="stat-card">
-            <!-- ✏️ Atualize com sua melhor métrica de ML -->
-            <div class="num">87%</div>
-            <div class="label">Acurácia em ML</div>
-          </div>
-          <div class="stat-card">
-            <!-- ✏️ Atualize com volumes de dados que você já analisou -->
-            <div class="num">50k+</div>
-            <div class="label">Registros analisados</div>
-          </div>
-          <div class="stat-card">
-            <!-- ✏️ Quando se formar, mude para: "Formado" e label "UniCEUB · 2026" -->
-            <div class="num">2026</div>
-            <div class="label">Conclusão prevista</div>
-          </div>
-        </div>
-      </div>
-      <div class="about-vision fade-in">
-        <!-- ✏️ EDITAR: Visão de carreira — atualize conforme sua jornada avança -->
-        <h3>🚀 Minha visão de carreira</h3>
-        <div class="vision-item">
-          <div class="icon">🎯</div>
-          <!-- ✏️ Curto prazo: quando estiver estagiando, mude para "Atualmente estagiário na [Empresa X] como [Cargo]" -->
-          <p><strong>Curto prazo:</strong> Aplicar meus conhecimentos na Câmara dos Deputados, gerando valor real enquanto aprendo e me desenvolvo profissionalmente.</p>
-        </div>
-        <div class="vision-item">
-          <div class="icon">📈</div>
-          <p><strong>Médio prazo:</strong> Especializar em Engenharia de Dados e Machine Learning, construindo pipelines robustos e modelos que gerem impacto mensurável.</p>
-        </div>
-        <div class="vision-item">
-          <div class="icon">🌐</div>
-          <p><strong>Longo prazo:</strong> Liderar projetos de IA e Data Science em grandes organizações — ou empreender com soluções tecnológicas baseadas em dados.</p>
-        </div>
-        <div class="vision-item">
-          <div class="icon">🤝</div>
-          <!-- ✏️ Atualize seu nível de inglês conforme evoluir -->
-          <p><strong>Idiomas:</strong> Inglês intermediário em desenvolvimento, com contato frequente com documentação e conteúdo técnico.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- STACK & HABILIDADES -->
-<section id="skills">
-  <div class="container">
-    <div class="section-header fade-in">
-      <div class="section-tag">Stack técnica</div>
-      <h2 class="section-title">Skills & <span class="gradient-text">Ferramentas</span></h2>
-    </div>
-    <div class="skills-grid">
-
-      <div class="skill-category fade-in">
-        <div class="skill-cat-title">🐍 Linguagens de Programação</div>
-        <div class="badges">
-          <span class="badge badge-cyan">Python</span>
-          <span class="badge badge-cyan">SQL</span>
-          <span class="badge badge-cyan">R</span>
-          <span class="badge badge-cyan">NoSQL</span>
-          <span class="badge badge-cyan">Bash</span>
-        </div>
-      </div>
-
-      <div class="skill-category fade-in">
-        <div class="skill-cat-title">🔬 Análise & Manipulação de Dados</div>
-        <div class="badges">
-          <span class="badge badge-green">Pandas</span>
-          <span class="badge badge-green">NumPy</span>
-          <span class="badge badge-green">Tidyverse</span>
-          <span class="badge badge-green">Excel Avançado</span>
-          <span class="badge badge-green">KDD</span>
-          <span class="badge badge-green">Mineração de Dados</span>
-        </div>
-      </div>
-
-      <div class="skill-category fade-in">
-        <div class="skill-cat-title">📊 Visualização de Dados</div>
-        <div class="badges">
-          <span class="badge badge-violet">Power BI</span>
-          <span class="badge badge-violet">Matplotlib</span>
-          <span class="badge badge-violet">Seaborn</span>
-          <span class="badge badge-violet">ggplot2</span>
-          <span class="badge badge-violet">Streamlit</span>
-          <span class="badge badge-violet">Plotly</span>
-        </div>
-      </div>
-
-      <div class="skill-category fade-in">
-        <div class="skill-cat-title">🤖 Machine Learning</div>
-        <div class="badges">
-          <span class="badge badge-pink">Scikit-learn</span>
-          <span class="badge badge-pink">Modelagem Preditiva</span>
-          <span class="badge badge-pink">XGBoost</span>
-          <span class="badge badge-pink">Random Forest</span>
-          <span class="badge badge-pink">Redes Neurais</span>
-          <span class="badge badge-pink">TensorFlow</span>
-          <span class="badge badge-pink">PyTorch</span>
-          <span class="badge badge-pink">Keras</span>
-          <span class="badge badge-pink">Regressão & Classificação</span>
-        </div>
-      </div>
-
-      <div class="skill-category fade-in">
-        <div class="skill-cat-title">⚙️ DevOps & Deploy</div>
-        <div class="badges">
-          <span class="badge badge-orange">Git</span>
-          <span class="badge badge-orange">GitHub</span>
-          <span class="badge badge-orange">GitHub Pages</span>
-          <span class="badge badge-orange">FastAPI</span>
-          <span class="badge badge-orange">Flask</span>
-          <span class="badge badge-orange">Docker</span>
-          <span class="badge badge-orange">Streamlit Cloud</span>
-          <span class="badge badge-orange">Pytest</span>
-          <span class="badge badge-orange">CI/CD</span>
-        </div>
-      </div>
-
-      <div class="skill-category fade-in">
-        <div class="skill-cat-title">🗄️ Banco de Dados</div>
-        <div class="badges">
-          <span class="badge badge-yellow">PostgreSQL</span>
-          <span class="badge badge-yellow">MySQL</span>
-          <span class="badge badge-yellow">SQLite</span>
-          <span class="badge badge-yellow">Oracle</span>
-          <span class="badge badge-yellow">MongoDB</span>
-          <span class="badge badge-yellow">Redis</span>
-          <span class="badge badge-yellow">Cassandra</span>
-          <span class="badge badge-yellow">Neo4j</span>
-        </div>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<!-- PROJETOS -->
-<section id="projects">
-  <div class="container">
-    <div class="section-header fade-in">
-      <div class="section-tag" id="projects-label">O que estou construindo</div>
-      <h2 class="section-title" id="projects-title">Projetos & <span class="gradient-text">Trabalhos</span></h2>
-    </div>
-    <div class="projects-grid">
-
-      <!-- Card A: Projeto Acadêmico (Original) -->
-      <div class="project-card fade-in">
-        <div class="project-header">
-          <span class="project-emoji">📊</span>
-          <span class="project-status status-done">Concluído</span>
-        </div>
-        <h3>Análise do Setor Energético — Dashboard com +50k Registros</h3>
-        <p>
-          Dashboards e relatórios com Python e Power BI sobre datasets com
-          <strong>+50.000 registros</strong> do setor energético. Apliquei automação
-          de coleta e limpeza de dados com Pandas, criando visualizações que transformam
-          dados brutos em insights estratégicos para apoio à decisão.
-        </p>
-        <div class="project-tags">
-          <span class="project-tag">Python</span>
-          <span class="project-tag">Power BI</span>
-          <span class="project-tag">Pandas</span>
-          <span class="project-tag">Excel</span>
-          <span class="project-tag">Plotly</span>
-        </div>
-        <a href="https://github.com/Rafafelbrown" class="project-link" target="_blank" rel="noopener">
-          Ver no perfil →
-        </a>
-      </div>
-
-      <!-- Card B: Projeto Pessoal em Desenvolvimento (Original) -->
-      <div class="project-card fade-in">
-        <div class="project-header">
-          <span class="project-emoji">🔍</span>
-          <span class="project-status status-wip">Em Desenvolvimento</span>
-        </div>
-        <h3>App Interativo de Exploração de Dados com Streamlit</h3>
-        <p>
-          Aplicações web interativas para exploração de dados com visualizações em tempo real.
-          Usando Streamlit, construo interfaces onde o usuário filtra, explora e interpreta
-          dados sem precisar de código — democratizando o acesso à análise de dados.
-        </p>
-        <div class="project-tags">
-          <span class="project-tag">Python</span>
-          <span class="project-tag">Streamlit</span>
-          <span class="project-tag">Pandas</span>
-          <span class="project-tag">Plotly</span>
-          <span class="project-tag">FastAPI</span>
-        </div>
-        <a href="https://github.com/Rafafelbrown" class="project-link" target="_blank" rel="noopener">
-          Acompanhar no perfil →
-        </a>
-      </div>
-
-      <!-- Card C: Conquista Acadêmica / ML (Original) -->
-      <div class="project-card fade-in">
-        <div class="project-header">
-          <span class="project-emoji">🤖</span>
-          <span class="project-status status-academic">Acadêmico</span>
-        </div>
-        <h3>Classificação & Regressão com ML — 87% de Acurácia</h3>
-        <p>
-          Modelos de classificação e regressão com Scikit-learn e TensorFlow, alcançando
-          <strong>87% de acurácia</strong> no conjunto de teste. Pipeline completo:
-          pré-processamento, feature engineering, treinamento, validação cruzada e
-          interpretação de métricas (F1, ROC-AUC).
-        </p>
-        <div class="project-tags">
-          <span class="project-tag">Python</span>
-          <span class="project-tag">Scikit-learn</span>
-          <span class="project-tag">TensorFlow</span>
-          <span class="project-tag">NumPy</span>
-          <span class="project-tag">Seaborn</span>
-        </div>
-        <a href="https://github.com/Rafafelbrown" class="project-link" target="_blank" rel="noopener">
-          Ver no perfil →
-        </a>
-      </div>
-
-      <!-- Card 1: TCG-Proxy-Card-Printer -->
-      <div class="project-card fade-in">
-        <div class="project-header">
-          <span class="project-emoji">🃏</span>
-          <span class="project-status status-done">Concluído</span>
-        </div>
-        <h3>TCG Proxy Card Printer (Magic: The Gathering)</h3>
-        <p>
-          Ferramenta automatizada em Python que gera folhas PDF prontas para impressão com suas proxies de Magic: The Gathering. Um projeto open-source feito pela comunidade e para a comunidade.
-        </p>
-        <div class="project-tags">
-          <span class="project-tag">Python</span>
-          <span class="project-tag">PDF</span>
-          <span class="project-tag">Automação</span>
-          <span class="project-tag">MIT License</span>
-        </div>
-        <a href="https://github.com/Rafafelbrown/TCG-Proxy-Card-Printer" class="project-link" target="_blank" rel="noopener">
-          Ver no GitHub →
-        </a>
-      </div>
-
-      <!-- Card 2: D-D-5e-Character-Sheet-API -->
-      <div class="project-card fade-in">
-        <div class="project-header">
-          <span class="project-emoji">🎲</span>
-          <span class="project-status status-done">Concluído</span>
-        </div>
-        <h3>D&D 5e Character Sheet API</h3>
-        <p>
-          Uma API REST robusta construída com <strong>FastAPI</strong> para geração automatizada de fichas oficiais de personagem D&D 5e. A API recebe os dados em JSON e preenche o PDF oficial automaticamente.
-        </p>
-        <div class="project-tags">
-          <span class="project-tag">Python</span>
-          <span class="project-tag">FastAPI</span>
-          <span class="project-tag">API REST</span>
-          <span class="project-tag">JSON</span>
-          <span class="project-tag">PDF</span>
-        </div>
-        <a href="https://github.com/Rafafelbrown/D-D-5e-Character-Sheet-API" class="project-link" target="_blank" rel="noopener">
-          Ver no GitHub →
-        </a>
-      </div>
-
-      <!-- Card 3: Ciencia-de-Dados-e-Machine-Learning -->
-      <div class="project-card fade-in">
-        <div class="project-header">
-          <span class="project-emoji">🔬</span>
-          <span class="project-status status-academic">Acadêmico</span>
-        </div>
-        <h3>Ciência de Dados & Machine Learning</h3>
-        <p>
-          Repositório central de estudos contendo algoritmos de machine learning, notebooks de análise exploratória de dados e scripts estatísticos que demonstram minha evolução acadêmica prática no UniCEUB.
-        </p>
-        <div class="project-tags">
-          <span class="project-tag">Python</span>
-          <span class="project-tag">Jupyter Notebook</span>
-          <span class="project-tag">Pandas</span>
-          <span class="project-tag">Scikit-learn</span>
-        </div>
-        <a href="https://github.com/Rafafelbrown/Ci-ncia-de-Dados-e-Machine-Learning" class="project-link" target="_blank" rel="noopener">
-          Ver no GitHub →
-        </a>
-      </div>
-
-      <div class="project-card fade-in">
-        <div class="project-header">
-          <span class="project-emoji">🏍️</span>
-          <span class="project-status status-done">A Concluir</span>
-        </div>
-        <h3>Motoar</h3>
-        <p>
-          Um sistema de motitoramento de qualidade de ar <strong>aquitetura medalhão </strong> Um sintema de verificação de sugestões para motociclistas com relação a qualidade do ar e condições meteriologicas .
-        </p>
-        <div class="project-tags">
-          <span class="project-tag">Python</span>
-          <span class="project-tag">Streamlit</span>
-          <span class="project-tag">sqlite</span>
-          <span class="project-tag">React</span>
-          <span class="project-tag">MLflow</span>
-          <span class="project-tag">Pyteste</span>
-        </div>
-        <a href="https://github.com/Rafafelbrown/MotoAR" class="project-link" target="_blank" rel="noopener">
-          Ver no GitHub →
-        </a>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<!-- FORMAÇÃO -->
-<section id="education">
-  <div class="container">
-    <div class="section-header fade-in">
-      <div class="section-tag">Trajetória acadêmica</div>
-      <h2 class="section-title">Formação & <span class="gradient-text">Certificações</span></h2>
-    </div>
-    <div class="edu-layout">
-
-      <!-- Timeline -->
-      <div>
-        <!-- ✏️ EDITAR TIMELINE: Adicione itens novos no TOPO (ordem: mais recente primeiro).
-             Quando se formar, mude a data de "2022 – 2026 (em curso)" para "2022 – 2026" e remova "(em curso)" -->
-        <div class="timeline fade-in">
-          <div class="timeline-item">
-            <div class="timeline-date">Jul/2026</div>
-            <div class="timeline-title">Certificação intermediária em Data Science Analysis</div>
-            <div class="timeline-sub">CEUB · 900 horas</div>
-          </div>
-          <div class="timeline-item">
-            <div class="timeline-date">Jun/2026 – atual</div>
-            <div class="timeline-title">Estagiário</div>
-            <div class="timeline-sub">Câmara dos Deputados · Brasília, DF</div>
-          </div>
-          <div class="timeline-item">
-            <div class="timeline-date">Dez/2025</div>
-            <div class="timeline-title">Certificação intermediária em Data Science Development</div>
-            <div class="timeline-sub">CEUB · 300 horas</div>
-          </div>
-          <div class="timeline-item">
-            <!-- ✏️ Ao se formar: mude para "2022 – 2026" -->
-            <div class="timeline-date">2022 – 2026 (em curso)</div>
-            <div class="timeline-title">Bacharelado em Ciência de Dados e Machine Learning</div>
-            <div class="timeline-sub">Centro Universitário de Brasília — UniCEUB · Brasília, DF</div>
-          </div>
-          <div class="timeline-item">
-            <div class="timeline-date">2024</div>
-            <div class="timeline-title">Data Science Basics</div>
-            <div class="timeline-sub">CEUB · Certificação intermediária de 750 horas</div>
-          </div>
-          <div class="timeline-item">
-            <div class="timeline-date">2024</div>
-            <div class="timeline-title">Imersão em Python para Data Science</div>
-            <div class="timeline-sub">Alura — 6 cursos concluídos · Python, Pandas, NumPy</div>
-          </div>
-          <div class="timeline-item">
-            <div class="timeline-date">2024</div>
-            <div class="timeline-title">Introdução ao Excel</div>
-            <div class="timeline-sub">ENAP — Escola Nacional de Administração Pública</div>
-          </div>
-          <div class="timeline-item">
-            <div class="timeline-date">2019 – 2022</div>
-            <div class="timeline-title">Bacharelado em Direito (incompleto)</div>
-            <div class="timeline-sub">CEUB · Brasília, DF</div>
-          </div>
-          <div class="timeline-item">
-            <div class="timeline-date">2018</div>
-            <div class="timeline-title">Ensino Médio Concluído</div>
-            <div class="timeline-sub">Centro Educacional Leonardo da Vinci · Brasília, DF</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Certificações -->
-      <div>
-        <div class="certs-grid fade-in">
-          <!-- ✏️ EDITAR CERTIFICAÇÕES: Adicione novos cursos AQUI NO TOPO e mova o "⭐ Mais recente" para o novo.
-               Template para novo certificado:
-          <div class="cert-card">
-            <span class="cert-icon">🏅</span>
-            <div class="cert-info">
-              <div class="cert-title">[Nome do Curso]</div>
-              <div class="cert-org">[Plataforma] · mês/ano ⭐ Mais recente</div>
-            </div>
-          </div>
-          -->
-          <div class="cert-card">
-            <span class="cert-icon">🎓</span>
-            <div class="cert-info">
-              <div class="cert-title">Data Science Analysis — 900h</div>
-              <div class="cert-org">CEUB · jul/2026 ⭐ Mais recente</div>
-            </div>
-          </div>
-          <div class="cert-card">
-            <span class="cert-icon">🏛️</span>
-            <div class="cert-info">
-              <div class="cert-title">Estágio Universitário — Ambientação</div>
-              <div class="cert-org">Câmara dos Deputados · jul/2026 · 11h</div>
-            </div>
-          </div>
-          <div class="cert-card">
-            <span class="cert-icon">🎓</span>
-            <div class="cert-info">
-              <div class="cert-title">Data Science Development — 300h</div>
-              <div class="cert-org">CEUB · dez/2025</div>
-            </div>
-          </div>
-          <div class="cert-card">
-            <span class="cert-icon">🤖</span>
-            <div class="cert-info">
-              <div class="cert-title">Classificação com Machine Learning</div>
-              <div class="cert-org">Alura · out/2025</div>
-            </div>
-          </div>
-          <div class="cert-card">
-            <span class="cert-icon">📊</span>
-            <div class="cert-info">
-              <div class="cert-title">Power BI Desktop: Primeiro Dashboard</div>
-              <div class="cert-org">Alura · jul/2025</div>
-            </div>
-          </div>
-          <div class="cert-card">
-            <span class="cert-icon">📋</span>
-            <div class="cert-info">
-              <div class="cert-title">Excel Intermediário</div>
-              <div class="cert-org">ENAP · mar/2025</div>
-            </div>
-          </div>
-          <div class="cert-card">
-            <span class="cert-icon">🎓</span>
-            <div class="cert-info">
-              <div class="cert-title">Data Science Basics — 750h</div>
-              <div class="cert-org">UniCEUB · abr/2024</div>
-            </div>
-          </div>
-          <div class="cert-card">
-            <span class="cert-icon">📈</span>
-            <div class="cert-info">
-              <div class="cert-title">Data Science: Análise e Visualização</div>
-              <div class="cert-org">Alura · jun/2024</div>
-            </div>
-          </div>
-          <div class="cert-card">
-            <span class="cert-icon">🐼</span>
-            <div class="cert-info">
-              <div class="cert-title">Pandas: Conhecendo a Biblioteca</div>
-              <div class="cert-org">Alura · mai/2024</div>
-            </div>
-          </div>
-          <div class="cert-card">
-            <span class="cert-icon">🔢</span>
-            <div class="cert-info">
-              <div class="cert-title">NumPy: Análise Numérica Eficiente</div>
-              <div class="cert-org">Alura · mar/2024</div>
-            </div>
-          </div>
-          <div class="cert-card">
-            <span class="cert-icon">🐍</span>
-            <div class="cert-info">
-              <div class="cert-title">Python para Data Science: Primeiros Passos</div>
-              <div class="cert-org">Alura · fev/2024 · +4 cursos na série</div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<!-- CONTATO -->
-<section id="contact">
-  <div class="container">
-    <div class="contact-inner">
+  <!-- EXPERIÊNCIA PROFISSIONAL -->
+  <section id="experience" class="section-alt">
+    <div class="container">
       <div class="section-header fade-in">
-        <div class="section-tag">Vamos conversar?</div>
-        <h2 class="section-title">Entre em <span class="gradient-text">Contato</span></h2>
+        <div class="section-eyebrow" data-i18n="exp.eyebrow">Vivência no setor público</div>
+        <h2 class="section-title" data-i18n-html="exp.title">Experiência <span class="gradient-text">Profissional</span></h2>
+        <p class="section-subtitle" data-i18n="exp.subtitle">
+          Atuação prática com dados corporativos, automação analítica e painéis executivos para tomada de decisão.
+        </p>
       </div>
-      <!-- ✏️ EDITAR: Texto de contato — mude conforme sua situação:
-           Buscando estágio → "Estou aberto a oportunidades de estágio..."
-           Estagiando → "Aberto a projetos freelance e networking na área de dados."
-           Formado/CLT → "Disponível para projetos, consultorias e parcerias em Data Science."
-      -->
-      <p class="contact-desc fade-in">
-        Aberto a projetos colaborativos, networking e trocas de
-        conhecimento. Se você chegou até aqui, já temos algo em comum — o interesse por dados!
-      </p>
-      <div class="contact-cards fade-in">
-        <a href="https://www.linkedin.com/in/rafael-brown" class="contact-card" target="_blank" rel="noopener" id="linkedin-link">
-          <span class="c-icon">💼</span>
-          <span class="c-label">LinkedIn</span>
-          <span class="c-value">rafael-brown</span>
-        </a>
-        <a href="https://github.com/Rafafelbrown" class="contact-card" target="_blank" rel="noopener" id="github-link">
-          <span class="c-icon">🐙</span>
-          <span class="c-label">GitHub</span>
-          <span class="c-value">Rafafelbrown</span>
-        </a>
-        <a href="mailto:rafamasca98@gmail.com" class="contact-card" id="email-link">
-          <span class="c-icon">✉️</span>
-          <span class="c-label">E-mail</span>
-          <span class="c-value">rafamasca98</span>
-        </a>
-        <a href="https://wa.me/5561996161617" class="contact-card" target="_blank" rel="noopener" id="whatsapp-link">
-          <span class="c-icon">📱</span>
-          <span class="c-label">WhatsApp</span>
-          <span class="c-value">(61) 99616-1617</span>
-        </a>
+
+      <article class="exp-card fade-in">
+        <div class="exp-top">
+          <div>
+            <h3 class="exp-role" data-i18n="exp.role">Estagiário de Ciência e Análise de Dados</h3>
+            <div class="exp-org">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M6 18v-7"/><path d="M10 18v-7"/><path d="M14 18v-7"/><path d="M18 18v-7"/><path d="m12 3 9 5H3l9-5Z"/></svg>
+              <span data-i18n="exp.org">Câmara dos Deputados — Ouvidoria Parlamentar · Brasília, DF</span>
+            </div>
+          </div>
+          <span class="exp-period">
+            <span class="status-dot" style="width:6px;height:6px;"></span>
+            <span data-i18n="exp.period">Jun/2026 – Dez/2026 · Em andamento</span>
+          </span>
+        </div>
+
+        <ul class="exp-bullets">
+          <li data-i18n="exp.b1">Estruturação, limpeza e monitoramento de fluxos e demandas de dados corporativos no âmbito da Ouvidoria Parlamentar do Poder Legislativo.</li>
+          <li data-i18n="exp.b2">Construção e manutenção de consultas SQL e scripts em Python para automação de processos analíticos e operacionais.</li>
+          <li data-i18n="exp.b3">Desenvolvimento de painéis dinâmicos e relatórios executivos no Power BI, agilizando o acompanhamento de indicadores e manifestações por gestores.</li>
+          <li data-i18n="exp.b4">Aplicação de normas de segurança da informação, conformidade, governança e boas práticas de visualização e usabilidade de dados.</li>
+        </ul>
+
+        <div class="exp-tags">
+          <span class="pill pill-accent">Power BI</span>
+          <span class="pill pill-accent">SQL</span>
+          <span class="pill pill-accent">Python</span>
+          <span class="pill">DAX</span>
+          <span class="pill">Power Query</span>
+          <span class="pill" data-i18n="exp.tagGov">Governança de Dados</span>
+          <span class="pill" data-i18n="exp.tagSec">Segurança da Informação</span>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- SOBRE MIM -->
+  <section id="about">
+    <div class="container">
+      <div class="section-header fade-in">
+        <div class="section-eyebrow" data-i18n="about.eyebrow">Perfil profissional</div>
+        <h2 class="section-title" data-i18n-html="about.title">Sobre <span class="gradient-text">Mim</span></h2>
+      </div>
+
+      <div class="about-bento">
+        <div class="bento-panel about-copy fade-in">
+          <p data-i18n-html="about.p1">
+            Olá! Sou <strong>Rafael Mascarenhas Brown de Andrade</strong>, graduando em
+            <strong>Ciência de Dados e Machine Learning pelo UniCEUB</strong> (conclusão em 2026), baseado em Brasília – DF.
+            Meu foco é converter dados brutos em inteligência acionável com rigor técnico e clareza executiva.
+          </p>
+          <p data-i18n-html="about.p2">
+            Na <strong>Ouvidoria Parlamentar da Câmara dos Deputados</strong>, trabalho diariamente no ciclo real dos dados:
+            extração e tratamento com <strong>Python e SQL</strong>, construção de dashboards estratégicos no
+            <strong>Power BI</strong> e adesão a critérios rigorosos de governança, conformidade e integridade da informação.
+          </p>
+          <p data-i18n-html="about.p3">
+            Nos meus projetos recentes no GitHub, uni <strong>Engenharia de Dados, Machine Learning e IA Generativa</strong>:
+            do <strong>MotoAR</strong> (Arquitetura Medalhão em Parquet, XGBoost, MLflow, 76 testes Pytest, React 19 e Kubernetes —
+            premiado com o <strong>Destaque em Inovação UniCEUB</strong>) a sistemas <strong>RAG Multi-Agente</strong> com
+            <strong>Qdrant, LangChain, n8n, BERTimbau e GLiNER</strong> e APIs documentais containerizadas em <strong>FastAPI + Docker</strong>.
+          </p>
+          <p data-i18n-html="about.p4">
+            Com o encerramento do estágio em dezembro de 2026, estou <strong>disponível a partir de janeiro</strong> para
+            atuar como <strong>Analista de Dados Júnior, Analista de BI Júnior ou Cientista de Dados Júnior</strong>.
+          </p>
+        </div>
+
+        <div class="bento-panel fade-in">
+          <h3 class="vision-panel-title">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--accent-bright);"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+            <span data-i18n="vision.title">Direcionamento de Carreira</span>
+          </h3>
+
+          <div class="vision-list">
+            <div class="vision-item">
+              <div class="vision-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+              </div>
+              <p data-i18n-html="vision.v1"><strong>Curto prazo:</strong> Encerrar o ciclo na Câmara dos Deputados em dez/2026 e iniciar em janeiro como Analista de Dados, BI ou Cientista de Dados Júnior.</p>
+            </div>
+            <div class="vision-item">
+              <div class="vision-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+              </div>
+              <p data-i18n-html="vision.v2"><strong>Médio prazo:</strong> Aprofundar em Engenharia de Dados, MLOps e Sistemas de IA Generativa (RAG &amp; Agentes), entregando pipelines confiáveis em produção.</p>
+            </div>
+            <div class="vision-item">
+              <div class="vision-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+              </div>
+              <p data-i18n-html="vision.v3"><strong>Longo prazo:</strong> Liderar iniciativas de Dados e IA em organizações orientadas a evidências ou criar produtos analíticos próprios.</p>
+            </div>
+            <div class="vision-item">
+              <div class="vision-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg>
+              </div>
+              <p data-i18n-html="vision.v4"><strong>Idiomas:</strong> Inglês intermediário — leitura fluente de documentação técnica, artigos e ferramentas especializadas.</p>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
+
+  <!-- SKILLS & STACK -->
+  <section id="skills" class="section-alt">
+    <div class="container">
+      <div class="section-header fade-in">
+        <div class="section-eyebrow" data-i18n="skills.eyebrow">Competências técnicas</div>
+        <h2 class="section-title" data-i18n-html="skills.title">Stack &amp; <span class="gradient-text">Ferramentas</span></h2>
+      </div>
+
+      <div class="skills-bento">
+        <div class="skill-card fade-in">
+          <div class="skill-card-head">
+            <div class="skill-card-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            </div>
+            <h3 class="skill-card-title" data-i18n="skills.c1">Linguagens &amp; Formatos</h3>
+          </div>
+          <div class="pill-group">
+            <span class="pill pill-accent">Python</span>
+            <span class="pill pill-accent">SQL</span>
+            <span class="pill">R</span>
+            <span class="pill">NoSQL</span>
+            <span class="pill">Bash</span>
+            <span class="pill">Parquet</span>
+            <span class="pill">PyArrow</span>
+          </div>
+        </div>
+
+        <div class="skill-card fade-in">
+          <div class="skill-card-head">
+            <div class="skill-card-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>
+            </div>
+            <h3 class="skill-card-title" data-i18n="skills.c2">Visualização &amp; BI</h3>
+          </div>
+          <div class="pill-group">
+            <span class="pill pill-accent">Power BI</span>
+            <span class="pill pill-accent">DAX</span>
+            <span class="pill pill-accent">Power Query</span>
+            <span class="pill">Streamlit</span>
+            <span class="pill">Plotly</span>
+            <span class="pill">Seaborn</span>
+            <span class="pill">Matplotlib</span>
+            <span class="pill">React</span>
+          </div>
+        </div>
+
+        <div class="skill-card fade-in">
+          <div class="skill-card-head">
+            <div class="skill-card-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="16" x="4" y="4" rx="2"/><rect width="6" height="6" x="9" y="9" rx="1"/><path d="M15 2v2"/><path d="M15 20v2"/><path d="M2 15h2"/><path d="M2 9h2"/><path d="M20 15h2"/><path d="M20 9h2"/><path d="M9 2v2"/><path d="M9 20v2"/></svg>
+            </div>
+            <h3 class="skill-card-title" data-i18n="skills.c3">Análise &amp; Machine Learning</h3>
+          </div>
+          <div class="pill-group">
+            <span class="pill pill-accent">Pandas</span>
+            <span class="pill pill-accent">NumPy</span>
+            <span class="pill pill-accent">Scikit-Learn</span>
+            <span class="pill pill-accent">XGBoost</span>
+            <span class="pill">TensorFlow</span>
+            <span class="pill">PyTorch</span>
+            <span class="pill">Keras</span>
+            <span class="pill" data-i18n="tag.predictive">Modelagem Preditiva</span>
+          </div>
+        </div>
+
+        <div class="skill-card fade-in">
+          <div class="skill-card-head">
+            <div class="skill-card-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></svg>
+            </div>
+            <h3 class="skill-card-title" data-i18n="skills.c4">IA Generativa, RAG &amp; NLP</h3>
+          </div>
+          <div class="pill-group">
+            <span class="pill pill-accent">RAG</span>
+            <span class="pill pill-accent">LangChain</span>
+            <span class="pill pill-accent">Qdrant</span>
+            <span class="pill pill-accent">n8n</span>
+            <span class="pill">OpenAI API</span>
+            <span class="pill">Gemini API</span>
+            <span class="pill">BERTimbau</span>
+            <span class="pill">GLiNER</span>
+            <span class="pill">spaCy</span>
+            <span class="pill">TF-IDF</span>
+          </div>
+        </div>
+
+        <div class="skill-card fade-in">
+          <div class="skill-card-head">
+            <div class="skill-card-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
+            </div>
+            <h3 class="skill-card-title" data-i18n="skills.c5">Engenharia, MLOps &amp; APIs</h3>
+          </div>
+          <div class="pill-group">
+            <span class="pill pill-accent">FastAPI</span>
+            <span class="pill pill-accent">Docker</span>
+            <span class="pill pill-accent">Kubernetes</span>
+            <span class="pill pill-accent">MLflow</span>
+            <span class="pill">Pytest</span>
+            <span class="pill">Pydantic</span>
+            <span class="pill">Flask</span>
+            <span class="pill">Git / CI/CD</span>
+          </div>
+        </div>
+
+        <div class="skill-card fade-in">
+          <div class="skill-card-head">
+            <div class="skill-card-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5V19A9 3 0 0 0 21 19V5"/><path d="M3 12A9 3 0 0 0 21 12"/></svg>
+            </div>
+            <h3 class="skill-card-title" data-i18n="skills.c6">Bancos de Dados &amp; Storage</h3>
+          </div>
+          <div class="pill-group">
+            <span class="pill pill-accent">PostgreSQL</span>
+            <span class="pill pill-accent">SQLite</span>
+            <span class="pill">MongoDB</span>
+            <span class="pill">Redis</span>
+            <span class="pill">Cassandra</span>
+            <span class="pill">Neo4j</span>
+            <span class="pill">MinIO</span>
+            <span class="pill">MySQL</span>
+            <span class="pill">Oracle</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJETOS -->
+  <section id="projects">
+    <div class="container">
+      <div class="projects-head-row fade-in">
+        <div class="section-header">
+          <div class="section-eyebrow" data-i18n="projects.eyebrow">Portfólio técnico</div>
+          <h2 class="section-title" data-i18n-html="projects.title">Projetos em <span class="gradient-text">Destaque</span></h2>
+        </div>
+
+        <div class="project-filters" role="tablist" aria-label="Filtrar projetos">
+          <button type="button" class="filter-btn active" data-filter="all" data-i18n="filter.all">Todos</button>
+          <button type="button" class="filter-btn" data-filter="data-bi" data-i18n="filter.bi">Dados &amp; BI</button>
+          <button type="button" class="filter-btn" data-filter="ml" data-i18n="filter.ml">ML &amp; IA / RAG</button>
+          <button type="button" class="filter-btn" data-filter="eng" data-i18n="filter.eng">Engenharia &amp; APIs</button>
+        </div>
+      </div>
+
+      <div class="projects-grid">
+
+        <!-- Flagship Featured Project: MotoAR -->
+        <article class="project-card project-card-featured fade-in" data-category="data-bi ml eng">
+          <div class="featured-main">
+            <div class="project-top">
+              <div class="project-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+              </div>
+              <span class="project-status status-award">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+                <span data-i18n="p.motoar.status">Destaque em Inovação · UniCEUB</span>
+              </span>
+            </div>
+
+            <h3 data-i18n="p.motoar.title">MotoAR — Plataforma de Qualidade do Ar &amp; Previsão (DF)</h3>
+
+            <p data-i18n-html="p.motoar.desc">
+              Plataforma completa que combina dados reais do <strong>INMET (8.280 registros)</strong> e <strong>IQAir (36.301 leituras)</strong>
+              em pipeline <strong>Arquitetura Medalhão (Parquet)</strong> com <strong>16 validações de qualidade</strong> e modelo
+              <strong>XGBoost</strong> para gerar um <strong>Score MotoAR 0–100</strong> e recomendação de EPI para motociclistas.
+              Governança em <strong>MLflow</strong>, <strong>76 testes Pytest</strong>, dashboards <strong>React 19 + Streamlit</strong> e infra em <strong>Kubernetes</strong>.
+            </p>
+
+            <div class="pill-group">
+              <span class="pill pill-accent">Python</span>
+              <span class="pill pill-accent" data-i18n="tag.medallion">Arquitetura Medalhão</span>
+              <span class="pill pill-accent">XGBoost</span>
+              <span class="pill">Parquet</span>
+              <span class="pill">MLflow</span>
+              <span class="pill">React 19</span>
+              <span class="pill">Streamlit</span>
+              <span class="pill">Kubernetes</span>
+              <span class="pill">Pytest (76)</span>
+            </div>
+
+            <a href="https://github.com/Rafafelbrown/MotoAR" class="project-link" target="_blank" rel="noopener">
+              <span data-i18n="projects.viewGithub">Ver repositório no GitHub</span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+            </a>
+          </div>
+
+          <div class="featured-visual" aria-label="Arquitetura Medalhão do MotoAR">
+            <div class="pipeline-label">
+              <span data-i18n="p.motoar.archTitle">Data Pipeline · Medalhão</span>
+              <span>Parquet · 44.5k</span>
+            </div>
+            <div class="pipeline-stages">
+              <div class="pipeline-stage">
+                <span class="stage-name"><span class="stage-dot bronze"></span>Bronze</span>
+                <span class="stage-desc" data-i18n="p.motoar.bronze">INMET (8.280) + IQAir (36.301)</span>
+              </div>
+              <div class="pipeline-stage">
+                <span class="stage-name"><span class="stage-dot silver"></span>Silver</span>
+                <span class="stage-desc" data-i18n="p.motoar.silver">Limpeza + 16 Quality Checks</span>
+              </div>
+              <div class="pipeline-stage">
+                <span class="stage-name"><span class="stage-dot gold"></span>Gold</span>
+                <span class="stage-desc" data-i18n="p.motoar.gold">XGBoost · Score 0–100 · React &amp; Streamlit</span>
+              </div>
+            </div>
+            <div class="pipeline-footer">
+              <span>MLflow · 76 Pytest · K8s</span>
+              <span data-i18n="p.motoar.awardDate">Premiado · Jul/2026</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 2: Multi-Agent RAG & NLP (NEW from GitHub) -->
+        <article class="project-card fade-in" data-category="ml eng">
+          <div class="project-top">
+            <div class="project-icon">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></svg>
+            </div>
+            <span class="project-status status-done" data-i18n="status.done">Concluído</span>
+          </div>
+          <h3 data-i18n="p.pln.title">Sistema RAG Multi-Agente, Busca Vetorial &amp; NLP</h3>
+          <p data-i18n-html="p.pln.desc">
+            Aplicação web de <strong>RAG e Chat Multi-Agente</strong> com busca vetorial densa e auditoria de citações no
+            <strong>Qdrant</strong> (UMAP), orquestração <strong>n8n</strong> com memória em <strong>PostgreSQL</strong>,
+            <strong>LangChain</strong>, OpenAI/Gemini e NER em português (<strong>GLiNER + BERTimbau</strong> e spaCy) em <strong>Docker Compose</strong>.
+          </p>
+          <div class="pill-group">
+            <span class="pill pill-accent">RAG</span>
+            <span class="pill">Qdrant</span>
+            <span class="pill">LangChain</span>
+            <span class="pill">n8n</span>
+            <span class="pill">BERTimbau</span>
+            <span class="pill">GLiNER</span>
+            <span class="pill">Docker</span>
+          </div>
+          <a href="https://github.com/Rafafelbrown/pln" class="project-link" target="_blank" rel="noopener">
+            <span data-i18n="projects.viewGithub">Ver repositório no GitHub</span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+          </a>
+        </article>
+
+        <!-- Project 3: Preenchimento de DOCX API (NEW from GitHub) -->
+        <article class="project-card fade-in" data-category="eng">
+          <div class="project-top">
+            <div class="project-icon">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><line x1="16" x2="8" y1="13" y2="13"/><line x1="16" x2="8" y1="17" y2="17"/></svg>
+            </div>
+            <span class="project-status status-done" data-i18n="status.done">Concluído</span>
+          </div>
+          <h3 data-i18n="p.docx.title">Preenchimento de DOCX API (FastAPI + Docker)</h3>
+          <p data-i18n-html="p.docx.desc">
+            API REST de produção em <strong>FastAPI</strong> e <strong>Pydantic</strong> que extrai placeholders
+            <code>{campo}</code> de documentos Word (parágrafos, tabelas aninhadas, cabeçalhos e rodapés) e preenche via
+            JSON em memória <strong>preservando 100% da formatação original</strong>, com modo <code>strict</code> (HTTP 422) e Swagger.
+          </p>
+          <div class="pill-group">
+            <span class="pill pill-accent">FastAPI</span>
+            <span class="pill">Pydantic</span>
+            <span class="pill">python-docx</span>
+            <span class="pill">Docker</span>
+            <span class="pill">Swagger</span>
+          </div>
+          <a href="https://github.com/Rafafelbrown/Preenchimento-de-DOCX-API" class="project-link" target="_blank" rel="noopener">
+            <span data-i18n="projects.viewGithub">Ver repositório no GitHub</span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+          </a>
+        </article>
+
+        <!-- Project 4: Energy Sector Dashboard (NOW DIRECT REPO LINK) -->
+        <article class="project-card fade-in" data-category="data-bi">
+          <div class="project-top">
+            <div class="project-icon">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+            </div>
+            <span class="project-status status-done" data-i18n="status.done">Concluído</span>
+          </div>
+          <h3 data-i18n="p.energy.title">Análise do Setor Energético — Dashboard (+55k)</h3>
+          <p data-i18n-html="p.energy.desc">
+            Pipeline ETL em <strong>Python/Pandas</strong> com imputação por categoria e tratamento de outliers via
+            <strong>IQR</strong> em base de <strong>+55.000 registros</strong>. Dashboard interativo em
+            <strong>Streamlit/Plotly</strong> e saída estruturada pronta para <strong>Power BI</strong>.
+          </p>
+          <div class="pill-group">
+            <span class="pill pill-accent">Python</span>
+            <span class="pill">Pandas</span>
+            <span class="pill">Streamlit</span>
+            <span class="pill">Plotly</span>
+            <span class="pill">Power BI</span>
+          </div>
+          <a href="https://github.com/Rafafelbrown/energy-sector-dashboard" class="project-link" target="_blank" rel="noopener">
+            <span data-i18n="projects.viewGithub">Ver repositório no GitHub</span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+          </a>
+        </article>
+
+        <!-- Project 5: ML Classification & Regression -->
+        <article class="project-card fade-in" data-category="ml data-bi">
+          <div class="project-top">
+            <div class="project-icon">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="16" x="4" y="4" rx="2"/><rect width="6" height="6" x="9" y="9" rx="1"/><path d="M15 2v2"/><path d="M15 20v2"/><path d="M2 15h2"/><path d="M2 9h2"/><path d="M20 15h2"/><path d="M20 9h2"/><path d="M9 2v2"/><path d="M9 20v2"/></svg>
+            </div>
+            <span class="project-status status-academic" data-i18n="status.academic">Acadêmico</span>
+          </div>
+          <h3 data-i18n="p.ml.title">Classificação, Regressão &amp; Estudos ML (87% Acurácia)</h3>
+          <p data-i18n-html="p.ml.desc">
+            Ciclo ponta a ponta de modelagem preditiva com <strong>Scikit-Learn</strong> e <strong>TensorFlow</strong>
+            alcançando <strong>87% de acurácia</strong>: análise exploratória, engenharia de features, validação cruzada e
+            avaliação com foco em <strong>F1-score</strong> e <strong>ROC-AUC</strong>.
+          </p>
+          <div class="pill-group">
+            <span class="pill">Python</span>
+            <span class="pill">Scikit-Learn</span>
+            <span class="pill">TensorFlow</span>
+            <span class="pill">Jupyter</span>
+            <span class="pill">Seaborn</span>
+          </div>
+          <a href="https://github.com/Rafafelbrown/Ci-ncia-de-Dados-e-Machine-Learning" class="project-link" target="_blank" rel="noopener">
+            <span data-i18n="projects.viewGithub">Ver repositório no GitHub</span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+          </a>
+        </article>
+
+        <!-- Project 6: NoSQL & MLOps Labs (NEW from GitHub) -->
+        <article class="project-card fade-in" data-category="eng data-bi">
+          <div class="project-top">
+            <div class="project-icon">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5V19A9 3 0 0 0 21 19V5"/><path d="M3 12A9 3 0 0 0 21 12"/></svg>
+            </div>
+            <span class="project-status status-academic" data-i18n="status.academic">Acadêmico</span>
+          </div>
+          <h3 data-i18n="p.nosql.title">Laboratórios NoSQL &amp; MLOps em Docker</h3>
+          <p data-i18n-html="p.nosql.desc">
+            Arquiteturas containerizadas com <strong>Docker Compose</strong> integrando bancos <strong>MongoDB, Redis, Cassandra e Neo4j</strong>,
+            armazenamento de objetos em <strong>MinIO</strong>, APIs Flask e fluxo de <strong>MLOps</strong> para serving e
+            controle de ciclo de vida de modelos de ML.
+          </p>
+          <div class="pill-group">
+            <span class="pill">Docker</span>
+            <span class="pill">MongoDB</span>
+            <span class="pill">Redis</span>
+            <span class="pill">Cassandra</span>
+            <span class="pill">Neo4j</span>
+            <span class="pill">MinIO</span>
+            <span class="pill">MLOps</span>
+          </div>
+          <a href="https://github.com/Rafafelbrown/ceub-nosql" class="project-link" target="_blank" rel="noopener">
+            <span data-i18n="projects.viewGithub">Ver repositório no GitHub</span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+          </a>
+        </article>
+
+        <!-- Project 7: FastAPI D&D Sheet API -->
+        <article class="project-card fade-in" data-category="eng">
+          <div class="project-top">
+            <div class="project-icon">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+            </div>
+            <span class="project-status status-done" data-i18n="status.done">Concluído</span>
+          </div>
+          <h3 data-i18n="p.api.title">API de Geração de Fichas D&amp;D 5e (FastAPI)</h3>
+          <p data-i18n-html="p.api.desc">
+            API RESTful desenvolvida em <strong>FastAPI</strong> com schemas de validação estruturada em
+            <strong>JSON</strong> para preenchimento automatizado de fichas oficiais em PDF e automação de
+            processamento documental.
+          </p>
+          <div class="pill-group">
+            <span class="pill">Python</span>
+            <span class="pill">FastAPI</span>
+            <span class="pill">REST API</span>
+            <span class="pill">JSON</span>
+            <span class="pill">PDF</span>
+          </div>
+          <a href="https://github.com/Rafafelbrown/D-D-5e-Character-Sheet-API" class="project-link" target="_blank" rel="noopener">
+            <span data-i18n="projects.viewGithub">Ver repositório no GitHub</span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+          </a>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FORMAÇÃO & CERTIFICAÇÕES -->
+  <section id="education" class="section-alt">
+    <div class="container">
+      <div class="section-header fade-in">
+        <div class="section-eyebrow" data-i18n="edu.eyebrow">Base acadêmica &amp; conquistas</div>
+        <h2 class="section-title" data-i18n-html="edu.title">Formação &amp; <span class="gradient-text">Certificações</span></h2>
+      </div>
+
+      <div class="edu-grid">
+        <!-- Timeline -->
+        <div class="fade-in">
+          <div class="edu-col-title">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+            <span data-i18n="edu.colTimeline">Linha do tempo</span>
+          </div>
+          <div class="timeline">
+            <div class="timeline-item highlight">
+              <div class="timeline-date" data-i18n="tl.1.date">Jun/2026 – Dez/2026 (em andamento)</div>
+              <div class="timeline-title" data-i18n="tl.1.title">Estagiário de Ciência e Análise de Dados</div>
+              <div class="timeline-sub" data-i18n="tl.1.sub">Câmara dos Deputados — Ouvidoria Parlamentar · Brasília, DF</div>
+            </div>
+            <div class="timeline-item highlight">
+              <div class="timeline-date" data-i18n="tl.2.date">Jul/2026</div>
+              <div class="timeline-title" data-i18n="tl.2.title">Prêmio Destaque em Inovação (MotoAR)</div>
+              <div class="timeline-sub" data-i18n="tl.2.sub">UniCEUB · Reconhecimento por inovação tecnológica</div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-date" data-i18n="tl.3.date">Jul/2026</div>
+              <div class="timeline-title" data-i18n="tl.3.title">Certificação Intermediária em Data Science Analysis</div>
+              <div class="timeline-sub" data-i18n="tl.3.sub">UniCEUB · 900 horas</div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-date" data-i18n="tl.4.date">2026</div>
+              <div class="timeline-title" data-i18n="tl.4.title">Visualização de Dados &amp; Segurança da Informação</div>
+              <div class="timeline-sub" data-i18n="tl.4.sub">Câmara dos Deputados / CEFOR · 26 horas (15h + 11h)</div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-date" data-i18n="tl.5.date">Dez/2025</div>
+              <div class="timeline-title" data-i18n="tl.5.title">Certificação Intermediária em Data Science Development</div>
+              <div class="timeline-sub" data-i18n="tl.5.sub">UniCEUB · 300 horas</div>
+            </div>
+            <div class="timeline-item highlight">
+              <div class="timeline-date" data-i18n="tl.6.date">2022 – 2026 (previsão)</div>
+              <div class="timeline-title" data-i18n="tl.6.title">Bacharelado em Ciência de Dados e Machine Learning</div>
+              <div class="timeline-sub" data-i18n="tl.6.sub">Centro Universitário de Brasília — UniCEUB · Brasília, DF</div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-date" data-i18n="tl.7.date">2024</div>
+              <div class="timeline-title" data-i18n="tl.7.title">Data Science Basics (750h) &amp; Imersão Python</div>
+              <div class="timeline-sub" data-i18n="tl.7.sub">UniCEUB · Alura (6 cursos) · ENAP (Excel)</div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-date" data-i18n="tl.8.date">2019 – 2022</div>
+              <div class="timeline-title" data-i18n="tl.8.title">Bacharelado em Direito (incompleto)</div>
+              <div class="timeline-sub" data-i18n="tl.8.sub">UniCEUB · Brasília, DF</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Certifications & Awards -->
+        <div class="fade-in">
+          <div class="edu-col-title">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+            <span data-i18n="edu.colCerts">Premiações &amp; certificações</span>
+          </div>
+          <div class="certs-list">
+            <div class="cert-card cert-card-award">
+              <div class="cert-icon">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+              </div>
+              <div>
+                <div class="cert-title" data-i18n="cert.1.title">Prêmio Destaque em Inovação (MotoAR)</div>
+                <div class="cert-org" data-i18n="cert.1.org">UniCEUB · Jul/2026 · Premiação</div>
+              </div>
+            </div>
+            <div class="cert-card">
+              <div class="cert-icon">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>
+              </div>
+              <div>
+                <div class="cert-title" data-i18n="cert.2.title">Visualização de Dados — 15h</div>
+                <div class="cert-org" data-i18n="cert.2.org">Câmara dos Deputados / CEFOR · 2026</div>
+              </div>
+            </div>
+            <div class="cert-card">
+              <div class="cert-icon">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              </div>
+              <div>
+                <div class="cert-title" data-i18n="cert.3.title">Segurança da Informação e Ambientação — 11h</div>
+                <div class="cert-org" data-i18n="cert.3.org">Câmara dos Deputados / CEFOR · 2026</div>
+              </div>
+            </div>
+            <div class="cert-card">
+              <div class="cert-icon">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+              </div>
+              <div>
+                <div class="cert-title" data-i18n="cert.4.title">Data Science Analysis (900h) &amp; Development (300h)</div>
+                <div class="cert-org" data-i18n="cert.4.org">UniCEUB · Dez/2025 – Jul/2026</div>
+              </div>
+            </div>
+            <div class="cert-card">
+              <div class="cert-icon">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="16" x="4" y="4" rx="2"/><rect width="6" height="6" x="9" y="9" rx="1"/></svg>
+              </div>
+              <div>
+                <div class="cert-title" data-i18n="cert.5.title">Classificação com Machine Learning &amp; Power BI Desktop</div>
+                <div class="cert-org" data-i18n="cert.5.org">Alura · Jul/2025 – Out/2025</div>
+              </div>
+            </div>
+            <div class="cert-card">
+              <div class="cert-icon">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/></svg>
+              </div>
+              <div>
+                <div class="cert-title" data-i18n="cert.6.title">Excel Intermediário &amp; Introdução ao Excel</div>
+                <div class="cert-org" data-i18n="cert.6.org">ENAP — Escola Nacional de Administração Pública · 2024–2025</div>
+              </div>
+            </div>
+            <div class="cert-card">
+              <div class="cert-icon">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+              </div>
+              <div>
+                <div class="cert-title" data-i18n="cert.7.title">Data Science Basics (750h) &amp; Formação Python (Pandas, NumPy)</div>
+                <div class="cert-org" data-i18n="cert.7.org">UniCEUB &amp; Alura · 2024 · +6 cursos na trilha</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTATO -->
+  <section id="contact">
+    <div class="container">
+      <div class="contact-box fade-in">
+        <div class="section-eyebrow" data-i18n="contact.eyebrow">Disponível a partir de janeiro</div>
+        <h2 class="section-title" data-i18n-html="contact.title">Vamos construir <span class="gradient-text">com dados?</span></h2>
+        <p class="contact-desc" data-i18n="contact.desc">
+          Disponível a partir de janeiro de 2027 para oportunidades como Analista de Dados Júnior,
+          Analista de BI Júnior ou Cientista de Dados Júnior — além de projetos colaborativos e networking na área de dados.
+        </p>
+
+        <div class="contact-grid">
+          <a href="https://www.linkedin.com/in/rafael-brown" class="contact-card" target="_blank" rel="noopener">
+            <div class="contact-card-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
+            </div>
+            <span class="contact-card-label">LinkedIn</span>
+            <span class="contact-card-value">in/rafael-brown</span>
+          </a>
+
+          <a href="https://github.com/Rafafelbrown" class="contact-card" target="_blank" rel="noopener">
+            <div class="contact-card-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+            </div>
+            <span class="contact-card-label">GitHub</span>
+            <span class="contact-card-value">@Rafafelbrown</span>
+          </a>
+
+          <a href="mailto:rafamasca98@gmail.com" class="contact-card">
+            <div class="contact-card-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            </div>
+            <span class="contact-card-label" data-i18n="contact.email">E-mail</span>
+            <span class="contact-card-value">rafamasca98@gmail.com</span>
+          </a>
+
+          <a href="https://wa.me/5561996161617" class="contact-card" target="_blank" rel="noopener">
+            <div class="contact-card-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            </div>
+            <span class="contact-card-label">WhatsApp</span>
+            <span class="contact-card-value">(61) 99616-1617</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
 
 <!-- FOOTER -->
 <footer>
-  <p>
-    Desenvolvido com 💻 e ☕ por <span class="footer-grad">Rafael Brown</span> ·
-    Ciência de Dados · UniCEUB · Brasília, DF
+  <p data-i18n-html="footer.text">
+    Desenvolvido por <span class="footer-highlight">Rafael Mascarenhas Brown de Andrade</span> · Ciência de Dados, BI &amp; IA · UniCEUB · Brasília, DF
   </p>
 </footer>
 
 <!-- BACK TO TOP -->
-<button id="back-to-top" aria-label="Voltar ao topo">↑</button>
+<button type="button" id="back-to-top" aria-label="Voltar ao topo">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg>
+</button>
 
 <script src="script.js"></script>
 </body>

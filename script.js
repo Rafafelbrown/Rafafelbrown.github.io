@@ -1,211 +1,664 @@
+/* ==========================================================================
+   RAFAEL BROWN — PORTFOLIO INTERACTIONS, THEME & I18N
+   ========================================================================== */
+
+/* ===== THEME TOGGLE (DARK / LIGHT) ===== */
+const root = document.documentElement;
+const themeToggle = document.getElementById("theme-toggle");
+const savedTheme = localStorage.getItem("portfolio-theme") || "dark";
+root.setAttribute("data-theme", savedTheme);
+
+if (themeToggle) {
+  themeToggle.addEventListener("click", () => {
+    const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    localStorage.setItem("portfolio-theme", next);
+  });
+}
+
 /* ===== TYPEWRITER ===== */
 let phrases = [
-  "Estudante de Ciência de Dados",
-  "CEUB — Brasília/DF",
-  "Analista de Dados em formação",
-  "Engenheiro de Dados em construção",
-  "Entusiasta de Machine Learning",
+  "Analista de Dados Júnior",
+  "Analista de BI Júnior",
+  "Cientista de Dados Júnior",
+  "Python · SQL · Power BI · ML",
+  "RAG · NLP · Agentes de IA"
 ];
-let pi = 0, ci = 0, deleting = false;
-const el = document.getElementById("typewriter");
+let phraseIndex = 0;
+let charIndex = 0;
+let isDeleting = false;
+let typeTimer = null;
+const typewriterEl = document.getElementById("typewriter");
 
-function type() {
-  const word = phrases[pi];
-  if (!deleting) {
-    el.textContent = word.slice(0, ci + 1);
-    ci++;
-    if (ci === word.length) { deleting = true; setTimeout(type, 2000); return; }
-  } else {
-    el.textContent = word.slice(0, ci - 1);
-    ci--;
-    if (ci === 0) { deleting = false; pi = (pi + 1) % phrases.length; }
-  }
-  setTimeout(type, deleting ? 60 : 100);
-}
-document.addEventListener("DOMContentLoaded", () => { setTimeout(type, 600); });
-
-/* ===== SCROLL ANIMATIONS ===== */
-const observer = new IntersectionObserver(
-  (entries) => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add("visible"); }),
-  { threshold: 0.1, rootMargin: "0px 0px -50px 0px" }
-);
-document.querySelectorAll(".fade-in").forEach(el => observer.observe(el));
-
-/* ===== BACK TO TOP ===== */
-const btt = document.getElementById("back-to-top");
-window.addEventListener("scroll", () => {
-  btt.classList.toggle("visible", window.scrollY > 400);
-});
-btt.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
-
-/* ===== MOBILE NAV ===== */
-const toggle = document.getElementById("nav-toggle");
-const navLinks = document.getElementById("nav-links");
-toggle.addEventListener("click", () => navLinks.classList.toggle("open"));
-navLinks.querySelectorAll("a").forEach(a => a.addEventListener("click", () => navLinks.classList.remove("open")));
-
-/* ===== ACTIVE NAV LINK ===== */
-const sections = document.querySelectorAll("section[id]");
-const navAs = document.querySelectorAll(".nav-links a");
-window.addEventListener("scroll", () => {
-  const scrollY = window.scrollY + 120;
-  sections.forEach(s => {
-    if (scrollY >= s.offsetTop && scrollY < s.offsetTop + s.offsetHeight) {
-      navAs.forEach(a => {
-        a.classList.toggle("active", a.getAttribute("href") === "#" + s.id);
-      });
+function runTypewriter() {
+  if (!typewriterEl) return;
+  const word = phrases[phraseIndex] || "";
+  if (!isDeleting) {
+    typewriterEl.textContent = word.slice(0, charIndex + 1);
+    charIndex++;
+    if (charIndex === word.length) {
+      isDeleting = true;
+      typeTimer = setTimeout(runTypewriter, 2000);
+      return;
     }
+  } else {
+    typewriterEl.textContent = word.slice(0, charIndex - 1);
+    charIndex--;
+    if (charIndex === 0) {
+      isDeleting = false;
+      phraseIndex = (phraseIndex + 1) % phrases.length;
+    }
+  }
+  typeTimer = setTimeout(runTypewriter, isDeleting ? 50 : 85);
+}
+
+/* ===== SCROLL REVEAL ===== */
+const revealObserver = new IntersectionObserver(
+  (entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("visible");
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  },
+  { threshold: 0.08, rootMargin: "0px 0px -30px 0px" }
+);
+document.querySelectorAll(".fade-in").forEach((el) => revealObserver.observe(el));
+
+/* ===== NAVBAR & BACK TO TOP ===== */
+const navbar = document.getElementById("navbar");
+const backToTop = document.getElementById("back-to-top");
+const navToggle = document.getElementById("nav-toggle");
+const navLinks = document.getElementById("nav-links");
+const sections = document.querySelectorAll("section[id]");
+const navAnchors = document.querySelectorAll(".nav-links a");
+
+if (navToggle && navLinks) {
+  navToggle.addEventListener("click", () => navLinks.classList.toggle("open"));
+  navLinks.querySelectorAll("a").forEach((a) =>
+    a.addEventListener("click", () => navLinks.classList.remove("open"))
+  );
+}
+
+if (backToTop) {
+  backToTop.addEventListener("click", () =>
+    window.scrollTo({ top: 0, behavior: "smooth" })
+  );
+}
+
+window.addEventListener(
+  "scroll",
+  () => {
+    const y = window.scrollY;
+    if (navbar) navbar.classList.toggle("scrolled", y > 16);
+    if (backToTop) backToTop.classList.toggle("visible", y > 400);
+
+    const probe = y + 130;
+    sections.forEach((sec) => {
+      if (probe >= sec.offsetTop && probe < sec.offsetTop + sec.offsetHeight) {
+        navAnchors.forEach((a) => {
+          a.classList.toggle("active", a.getAttribute("href") === `#${sec.id}`);
+        });
+      }
+    });
+  },
+  { passive: true }
+);
+
+/* ===== PROJECT FILTERS ===== */
+const filterButtons = document.querySelectorAll(".filter-btn");
+const projectCards = document.querySelectorAll(".project-card");
+
+filterButtons.forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const filter = btn.dataset.filter;
+    filterButtons.forEach((b) => b.classList.toggle("active", b === btn));
+    projectCards.forEach((card) => {
+      const categories = (card.dataset.category || "").split(" ");
+      const visible = filter === "all" || categories.includes(filter);
+      card.classList.toggle("hidden", !visible);
+      if (visible) card.classList.add("visible");
+    });
   });
-}, { passive: true });
+});
 
-/* ===== NAV SCROLL SHADOW ===== */
-window.addEventListener("scroll", () => {
-  document.querySelector("nav").style.boxShadow = window.scrollY > 20
-    ? "0 4px 30px rgba(0,0,0,0.5)" : "none";
-}, { passive: true });
-
-/* ===== INTERNATIONALIZATION ===== */
-const languageContent = {
+/* ===== INTERNATIONALIZATION (PT-BR / EN / ES) ===== */
+const translations = {
   "pt-BR": {
-    nav: ["Sobre", "Skills", "Projetos", "Formação", "Contato"],
-    badge: "Estagiário na Câmara dos Deputados · Brasília, DF",
-    heroDesc: "Estagiário na Câmara dos Deputados e estudante de Ciência de Dados e Machine Learning no CEUB, aplicando Python, SQL, Power BI e análise de dados em projetos acadêmicos e profissionais.",
-    buttons: ["Ver meus projetos ↓", "Baixar CV ↓", "Entrar em contato"],
-    typewriter: ["Estudante de Ciência de Dados", "CEUB — Brasília/DF", "Analista de Dados em formação", "Engenheiro de Dados em construção", "Entusiasta de Machine Learning"],
-    sectionTags: ["Quem sou eu", "Stack técnica", "O que estou construindo", "Trajetória acadêmica", "Vamos conversar?"],
-    sectionTitles: ["Sobre <span class=\"gradient-text\">Mim</span>", "Skills & <span class=\"gradient-text\">Ferramentas</span>", "Projetos & <span class=\"gradient-text\">Trabalhos</span>", "Formação & <span class=\"gradient-text\">Certificações</span>", "Entre em <span class=\"gradient-text\">Contato</span>"],
-    about: ["Olá! Sou Rafael Mascarenhas Brown de Andrade, de Brasília – DF. Graduando em Ciência de Dados e Machine Learning no CEUB, com conclusão prevista para 2026.", "Atualmente sou Estagiário na Câmara dos Deputados, onde amplio minha experiência profissional e conheço os processos, sistemas e soluções corporativas do Poder Legislativo. Meu objetivo é evoluir em análise e engenharia de dados, contribuindo com soluções baseadas em evidências.", "Tenho experiência prática em Python, SQL, R e Power BI, aplicando esses conhecimentos em projetos reais: desde dashboards com +50.000 registros até modelos de Machine Learning com 87% de acurácia. Estou aprofundando meus estudos em Deep Learning e aplicações de dados com FastAPI e Streamlit.", "Sou movido pela curiosidade e pelo impacto real que dados podem gerar em decisões estratégicas. Quero construir soluções que transformem dados em resultados claros."],
-    stats: ["Cursos certificados", "Acurácia em ML", "Registros analisados", "Conclusão prevista"],
-    visionTitle: "🚀 Minha visão de carreira",
-    vision: ["Curto prazo: Aplicar meus conhecimentos na Câmara dos Deputados, gerando valor real enquanto aprendo e me desenvolvo profissionalmente.", "Médio prazo: Especializar em Engenharia de Dados e Machine Learning, construindo pipelines robustos e modelos que gerem impacto mensurável.", "Longo prazo: Liderar projetos de IA e Data Science em grandes organizações — ou empreender com soluções tecnológicas baseadas em dados.", "Idiomas: Inglês intermediário em desenvolvimento, com contato frequente com documentação e conteúdo técnico."],
-    skillTitles: ["🐍 Linguagens de Programação", "🔬 Análise & Manipulação de Dados", "📊 Visualização de Dados", "🤖 Machine Learning", "⚙️ DevOps & Deploy", "🗄️ Banco de Dados"],
-    badgeTranslations: {},
-    timelineDates: ["Jul/2026", "Jun/2026 – atual", "Dez/2025", "2022 – 2026 (em curso)", "2024", "2024", "2024", "2019 – 2022", "2018"],
-    timelineSubs: ["CEUB · 900 horas", "Câmara dos Deputados · Brasília, DF", "CEUB · 300 horas", "Centro Universitário de Brasília — UniCEUB · Brasília, DF", "CEUB · Certificação intermediária de 750 horas", "Alura — 6 cursos concluídos · Python, Pandas, NumPy", "ENAP — Escola Nacional de Administração Pública", "CEUB · Brasília, DF", "Centro Educacional Leonardo da Vinci · Brasília, DF"],
-    certTitles: ["Data Science Analysis — 900h", "Estágio Universitário — Ambientação", "Data Science Development — 300h", "Classificação com Machine Learning", "Power BI Desktop: Primeiro Dashboard", "Excel Intermediário", "Data Science Basics — 750h", "Data Science: Análise e Visualização", "Pandas: Conhecendo a Biblioteca", "NumPy: Análise Numérica Eficiente", "Python para Data Science: Primeiros Passos"],
-    certOrgs: ["CEUB · jul/2026 ⭐ Mais recente", "Câmara dos Deputados · jul/2026 · 11h", "CEUB · dez/2025", "Alura · out/2025", "Alura · jul/2025", "ENAP · mar/2025", "UniCEUB · abr/2024", "Alura · jun/2024", "Alura · mai/2024", "Alura · mar/2024", "Alura · fev/2024 · +4 cursos na série"],
-    projectStatuses: ["Concluído", "Em Desenvolvimento", "Acadêmico", "Concluído", "Concluído", "Acadêmico", "A Concluir"],
-    projectLinks: ["Ver no perfil →", "Acompanhar no perfil →", "Ver no perfil →", "Ver no GitHub →", "Ver no GitHub →", "Ver no GitHub →", "Ver no GitHub →"],
-    projectTitles: ["Análise do Setor Energético — Dashboard com +50k Registros", "App Interativo de Exploração de Dados com Streamlit", "Classificação & Regressão com ML — 87% de Acurácia", "TCG Proxy Card Printer (Magic: The Gathering)", "D&D 5e Character Sheet API", "Ciência de Dados & Machine Learning", "Motoar"],
-    projectDescriptions: ["Dashboards e relatórios com Python e Power BI sobre datasets com +50.000 registros do setor energético. Apliquei automação de coleta e limpeza de dados com Pandas, criando visualizações que transformam dados brutos em insights estratégicos.", "Aplicações web interativas para exploração de dados com visualizações em tempo real. Usando Streamlit, construo interfaces onde o usuário filtra, explora e interpreta dados sem precisar de código — democratizando o acesso à análise de dados.", "Modelos de classificação e regressão com Scikit-learn e TensorFlow, alcançando 87% de acurácia no conjunto de teste. O pipeline inclui pré-processamento, feature engineering, treinamento, validação cruzada e interpretação de métricas.", "Ferramenta automatizada em Python que gera folhas PDF prontas para impressão com proxies de Magic: The Gathering. Um projeto open-source feito pela comunidade e para a comunidade.", "API REST construída com FastAPI para geração automatizada de fichas de personagem de D&D 5e. A API recebe dados em JSON e preenche o PDF oficial automaticamente.", "Repositório central de estudos com algoritmos de machine learning, notebooks de análise exploratória e scripts estatísticos que demonstram minha evolução acadêmica prática no CEUB.", "Sistema de monitoramento da qualidade do ar com arquitetura medalhão e sugestões para motociclistas considerando condições ambientais e meteorológicas."],
-    education: ["Certificação intermediária em Data Science Analysis", "Estagiário", "Certificação intermediária em Data Science Development", "Bacharelado em Ciência de Dados e Machine Learning", "Data Science Basics", "Imersão em Python para Data Science", "Introdução ao Excel", "Bacharelado em Direito (incompleto)", "Ensino Médio Concluído"],
-    contactTag: "Vamos conversar?",
-    contactDesc: "Aberto a projetos colaborativos, networking e trocas de conhecimento. Se você chegou até aqui, já temos algo em comum: o interesse por dados!",
-    contactLabels: ["LinkedIn", "GitHub", "E-mail", "WhatsApp"],
-    footer: "Desenvolvido com 💻 e ☕ por Rafael Brown · Ciência de Dados · CEUB · Brasília, DF"
+    typewriter: [
+      "Analista de Dados Júnior",
+      "Analista de BI Júnior",
+      "Cientista de Dados Júnior",
+      "Python · SQL · Power BI · ML",
+      "RAG · NLP · Agentes de IA"
+    ],
+    "nav.experience": "Experiência",
+    "nav.about": "Sobre",
+    "nav.skills": "Skills",
+    "nav.projects": "Projetos",
+    "nav.education": "Formação",
+    "nav.contact": "Contato",
+
+    "hero.badge": "Estagiário na Câmara dos Deputados · Disponível em Jan/2027",
+    "hero.desc": "Estagiário de <strong>Ciência e Análise de Dados</strong> na Ouvidoria Parlamentar da Câmara dos Deputados e graduando em <strong>Ciência de Dados e Machine Learning</strong> pelo UniCEUB (2026). Transformo dados brutos em dashboards executivos, pipelines de dados, modelos preditivos e soluções com <strong>RAG &amp; NLP</strong> — <strong>disponível para vagas Júnior a partir de janeiro</strong>.",
+    "hero.ctaProjects": "Explorar projetos",
+    "hero.ctaCv": "Baixar CV (PDF)",
+    "hero.ctaContact": "Entrar em contato",
+
+    "profile.award": "Prêmio Destaque em Inovação · UniCEUB",
+    "profile.currentLabel": "Atuação atual",
+    "profile.currentValue": "Câmara dos Deputados",
+    "profile.locationLabel": "Localização",
+    "profile.locationValue": "Brasília, DF",
+    "profile.availLabel": "Disponibilidade",
+    "profile.availValue": "Júnior · Jan/2027",
+
+    "kpi.records": "Registros em pipelines & BI",
+    "kpi.accuracy": "Acurácia em modelos ML",
+    "kpi.award": "Testes Pytest · MotoAR",
+    "kpi.certs": "Certificações & cursos",
+
+    "exp.eyebrow": "Vivência no setor público",
+    "exp.title": "Experiência <span class=\"gradient-text\">Profissional</span>",
+    "exp.subtitle": "Atuação prática com dados corporativos, automação analítica e painéis executivos para tomada de decisão.",
+    "exp.role": "Estagiário de Ciência e Análise de Dados",
+    "exp.org": "Câmara dos Deputados — Ouvidoria Parlamentar · Brasília, DF",
+    "exp.period": "Jun/2026 – Dez/2026 · Em andamento",
+    "exp.b1": "Estruturação, limpeza e monitoramento de fluxos e demandas de dados corporativos no âmbito da Ouvidoria Parlamentar do Poder Legislativo.",
+    "exp.b2": "Construção e manutenção de consultas SQL e scripts em Python para automação de processos analíticos e operacionais.",
+    "exp.b3": "Desenvolvimento de painéis dinâmicos e relatórios executivos no Power BI, agilizando o acompanhamento de indicadores e manifestações por gestores.",
+    "exp.b4": "Aplicação de normas de segurança da informação, conformidade, governança e boas práticas de visualização e usabilidade de dados.",
+    "exp.tagGov": "Governança de Dados",
+    "exp.tagSec": "Segurança da Informação",
+
+    "about.eyebrow": "Perfil profissional",
+    "about.title": "Sobre <span class=\"gradient-text\">Mim</span>",
+    "about.p1": "Olá! Sou <strong>Rafael Mascarenhas Brown de Andrade</strong>, graduando em <strong>Ciência de Dados e Machine Learning pelo UniCEUB</strong> (conclusão em 2026), baseado em Brasília – DF. Meu foco é converter dados brutos em inteligência acionável com rigor técnico e clareza executiva.",
+    "about.p2": "Na <strong>Ouvidoria Parlamentar da Câmara dos Deputados</strong>, trabalho diariamente no ciclo real dos dados: extração e tratamento com <strong>Python e SQL</strong>, construção de dashboards estratégicos no <strong>Power BI</strong> e adesão a critérios rigorosos de governança, conformidade e integridade da informação.",
+    "about.p3": "Nos meus projetos recentes no GitHub, uni <strong>Engenharia de Dados, Machine Learning e IA Generativa</strong>: do <strong>MotoAR</strong> (Arquitetura Medalhão em Parquet, XGBoost, MLflow, 76 testes Pytest, React 19 e Kubernetes — premiado com o <strong>Destaque em Inovação UniCEUB</strong>) a sistemas <strong>RAG Multi-Agente</strong> com <strong>Qdrant, LangChain, n8n, BERTimbau e GLiNER</strong> e APIs documentais containerizadas em <strong>FastAPI + Docker</strong>.",
+    "about.p4": "Com o encerramento do estágio em dezembro de 2026, estou <strong>disponível a partir de janeiro</strong> para atuar como <strong>Analista de Dados Júnior, Analista de BI Júnior ou Cientista de Dados Júnior</strong>.",
+
+    "vision.title": "Direcionamento de Carreira",
+    "vision.v1": "<strong>Curto prazo:</strong> Encerrar o ciclo na Câmara dos Deputados em dez/2026 e iniciar em janeiro como Analista de Dados, BI ou Cientista de Dados Júnior.",
+    "vision.v2": "<strong>Médio prazo:</strong> Aprofundar em Engenharia de Dados, MLOps e Sistemas de IA Generativa (RAG &amp; Agentes), entregando pipelines confiáveis em produção.",
+    "vision.v3": "<strong>Longo prazo:</strong> Liderar iniciativas de Dados e IA em organizações orientadas a evidências ou criar produtos analíticos próprios.",
+    "vision.v4": "<strong>Idiomas:</strong> Inglês intermediário — leitura fluente de documentação técnica, artigos e ferramentas especializadas.",
+
+    "skills.eyebrow": "Competências técnicas",
+    "skills.title": "Stack &amp; <span class=\"gradient-text\">Ferramentas</span>",
+    "skills.c1": "Linguagens & Formatos",
+    "skills.c2": "Visualização & BI",
+    "skills.c3": "Análise & Machine Learning",
+    "skills.c4": "IA Generativa, RAG & NLP",
+    "skills.c5": "Engenharia, MLOps & APIs",
+    "skills.c6": "Bancos de Dados & Storage",
+
+    "tag.predictive": "Modelagem Preditiva",
+    "tag.medallion": "Arquitetura Medalhão",
+
+    "projects.eyebrow": "Portfólio técnico",
+    "projects.title": "Projetos em <span class=\"gradient-text\">Destaque</span>",
+    "projects.viewGithub": "Ver repositório no GitHub",
+
+    "filter.all": "Todos",
+    "filter.bi": "Dados & BI",
+    "filter.ml": "ML & IA / RAG",
+    "filter.eng": "Engenharia & APIs",
+
+    "status.done": "Concluído",
+    "status.academic": "Acadêmico",
+
+    "p.motoar.status": "Destaque em Inovação · UniCEUB",
+    "p.motoar.title": "MotoAR — Plataforma de Qualidade do Ar & Previsão (DF)",
+    "p.motoar.desc": "Plataforma completa que combina dados reais do <strong>INMET (8.280 registros)</strong> e <strong>IQAir (36.301 leituras)</strong> em pipeline <strong>Arquitetura Medalhão (Parquet)</strong> com <strong>16 validações de qualidade</strong> e modelo <strong>XGBoost</strong> para gerar um <strong>Score MotoAR 0–100</strong> e recomendação de EPI para motociclistas. Governança em <strong>MLflow</strong>, <strong>76 testes Pytest</strong>, dashboards <strong>React 19 + Streamlit</strong> e infra em <strong>Kubernetes</strong>.",
+    "p.motoar.archTitle": "Data Pipeline · Medalhão",
+    "p.motoar.bronze": "INMET (8.280) + IQAir (36.301)",
+    "p.motoar.silver": "Limpeza + 16 Quality Checks",
+    "p.motoar.gold": "XGBoost · Score 0–100 · React & Streamlit",
+    "p.motoar.awardDate": "Premiado · Jul/2026",
+
+    "p.pln.title": "Sistema RAG Multi-Agente, Busca Vetorial & NLP",
+    "p.pln.desc": "Aplicação web de <strong>RAG e Chat Multi-Agente</strong> com busca vetorial densa e auditoria de citações no <strong>Qdrant</strong> (UMAP), orquestração <strong>n8n</strong> com memória em <strong>PostgreSQL</strong>, <strong>LangChain</strong>, OpenAI/Gemini e NER em português (<strong>GLiNER + BERTimbau</strong> e spaCy) em <strong>Docker Compose</strong>.",
+
+    "p.docx.title": "Preenchimento de DOCX API (FastAPI + Docker)",
+    "p.docx.desc": "API REST de produção em <strong>FastAPI</strong> e <strong>Pydantic</strong> que extrai placeholders <code>{campo}</code> de documentos Word (parágrafos, tabelas aninhadas, cabeçalhos e rodapés) e preenche via JSON em memória <strong>preservando 100% da formatação original</strong>, com modo <code>strict</code> (HTTP 422) e Swagger.",
+
+    "p.energy.title": "Análise do Setor Energético — Dashboard (+55k)",
+    "p.energy.desc": "Pipeline ETL em <strong>Python/Pandas</strong> com imputação por categoria e tratamento de outliers via <strong>IQR</strong> em base de <strong>+55.000 registros</strong>. Dashboard interativo em <strong>Streamlit/Plotly</strong> e saída estruturada pronta para <strong>Power BI</strong>.",
+
+    "p.ml.title": "Classificação, Regressão & Estudos ML (87% Acurácia)",
+    "p.ml.desc": "Ciclo ponta a ponta de modelagem preditiva com <strong>Scikit-Learn</strong> e <strong>TensorFlow</strong> alcançando <strong>87% de acurácia</strong>: análise exploratória, engenharia de features, validação cruzada e avaliação com foco em <strong>F1-score</strong> e <strong>ROC-AUC</strong>.",
+
+    "p.nosql.title": "Laboratórios NoSQL & MLOps em Docker",
+    "p.nosql.desc": "Arquiteturas containerizadas com <strong>Docker Compose</strong> integrando bancos <strong>MongoDB, Redis, Cassandra e Neo4j</strong>, armazenamento de objetos em <strong>MinIO</strong>, APIs Flask e fluxo de <strong>MLOps</strong> para serving e controle de ciclo de vida de modelos de ML.",
+
+    "p.api.title": "API de Geração de Fichas D&D 5e (FastAPI)",
+    "p.api.desc": "API RESTful desenvolvida em <strong>FastAPI</strong> com schemas de validação estruturada em <strong>JSON</strong> para preenchimento automatizado de fichas oficiais em PDF e automação de processamento documental.",
+
+    "edu.eyebrow": "Base acadêmica & conquistas",
+    "edu.title": "Formação &amp; <span class=\"gradient-text\">Certificações</span>",
+    "edu.colTimeline": "Linha do tempo",
+    "edu.colCerts": "Premiações & certificações",
+
+    "tl.1.date": "Jun/2026 – Dez/2026 (em andamento)",
+    "tl.1.title": "Estagiário de Ciência e Análise de Dados",
+    "tl.1.sub": "Câmara dos Deputados — Ouvidoria Parlamentar · Brasília, DF",
+    "tl.2.date": "Jul/2026",
+    "tl.2.title": "Prêmio Destaque em Inovação (MotoAR)",
+    "tl.2.sub": "UniCEUB · Reconhecimento por inovação tecnológica",
+    "tl.3.date": "Jul/2026",
+    "tl.3.title": "Certificação Intermediária em Data Science Analysis",
+    "tl.3.sub": "UniCEUB · 900 horas",
+    "tl.4.date": "2026",
+    "tl.4.title": "Visualização de Dados & Segurança da Informação",
+    "tl.4.sub": "Câmara dos Deputados / CEFOR · 26 horas (15h + 11h)",
+    "tl.5.date": "Dez/2025",
+    "tl.5.title": "Certificação Intermediária em Data Science Development",
+    "tl.5.sub": "UniCEUB · 300 horas",
+    "tl.6.date": "2022 – 2026 (previsão)",
+    "tl.6.title": "Bacharelado em Ciência de Dados e Machine Learning",
+    "tl.6.sub": "Centro Universitário de Brasília — UniCEUB · Brasília, DF",
+    "tl.7.date": "2024",
+    "tl.7.title": "Data Science Basics (750h) & Imersão Python",
+    "tl.7.sub": "UniCEUB · Alura (6 cursos) · ENAP (Excel)",
+    "tl.8.date": "2019 – 2022",
+    "tl.8.title": "Bacharelado em Direito (incompleto)",
+    "tl.8.sub": "UniCEUB · Brasília, DF",
+
+    "cert.1.title": "Prêmio Destaque em Inovação (MotoAR)",
+    "cert.1.org": "UniCEUB · Jul/2026 · Premiação",
+    "cert.2.title": "Visualização de Dados — 15h",
+    "cert.2.org": "Câmara dos Deputados / CEFOR · 2026",
+    "cert.3.title": "Segurança da Informação e Ambientação — 11h",
+    "cert.3.org": "Câmara dos Deputados / CEFOR · 2026",
+    "cert.4.title": "Data Science Analysis (900h) & Development (300h)",
+    "cert.4.org": "UniCEUB · Dez/2025 – Jul/2026",
+    "cert.5.title": "Classificação com Machine Learning & Power BI Desktop",
+    "cert.5.org": "Alura · Jul/2025 – Out/2025",
+    "cert.6.title": "Excel Intermediário & Introdução ao Excel",
+    "cert.6.org": "ENAP — Escola Nacional de Administração Pública · 2024–2025",
+    "cert.7.title": "Data Science Basics (750h) & Formação Python (Pandas, NumPy)",
+    "cert.7.org": "UniCEUB & Alura · 2024 · +6 cursos na trilha",
+
+    "contact.eyebrow": "Disponível a partir de janeiro",
+    "contact.title": "Vamos construir <span class=\"gradient-text\">com dados?</span>",
+    "contact.desc": "Disponível a partir de janeiro de 2027 para oportunidades como Analista de Dados Júnior, Analista de BI Júnior ou Cientista de Dados Júnior — além de projetos colaborativos e networking na área de dados.",
+    "contact.email": "E-mail",
+
+    "footer.text": "Desenvolvido por <span class=\"footer-highlight\">Rafael Mascarenhas Brown de Andrade</span> · Ciência de Dados, BI &amp; IA · UniCEUB · Brasília, DF"
   },
+
   en: {
-    nav: ["About", "Skills", "Projects", "Education", "Contact"],
-    badge: "Intern at the Brazilian Chamber of Deputies · Brasília, Brazil",
-    heroDesc: "An intern at the Brazilian Chamber of Deputies and a Data Science and Machine Learning student at CEUB, applying Python, SQL, Power BI and data analysis to academic and professional projects.",
-    buttons: ["View my projects ↓", "Download CV ↓", "Get in touch"],
-    typewriter: ["Data Science student", "CEUB — Brasília, Brazil", "Data Analyst in training", "Data Engineer in progress", "Machine Learning enthusiast"],
-    sectionTags: ["About me", "Technical stack", "What I am building", "Academic path", "Let's talk"],
-    sectionTitles: ["About <span class=\"gradient-text\">Me</span>", "Skills & <span class=\"gradient-text\">Tools</span>", "Projects & <span class=\"gradient-text\">Work</span>", "Education & <span class=\"gradient-text\">Certificates</span>", "Get in <span class=\"gradient-text\">Touch</span>"],
-    about: ["Hello! I am Rafael Mascarenhas Brown de Andrade, from Brasília, Brazil. I am studying Data Science and Machine Learning at CEUB, expected to graduate in 2026.", "I am currently an intern at the Brazilian Chamber of Deputies, expanding my professional experience while learning about the processes, systems and corporate solutions of the legislative branch. My goal is to grow in data analysis and engineering, contributing evidence-based solutions.", "I have hands-on experience with Python, SQL, R and Power BI, applying them to real projects: from dashboards with more than 50,000 records to Machine Learning models reaching 87% accuracy. I am deepening my studies in Deep Learning and data applications with FastAPI and Streamlit.", "I am driven by curiosity and by the real impact data can have on strategic decisions. I want to build solutions that turn data into clear results."],
-    stats: ["Certified courses", "ML accuracy", "Records analyzed", "Expected graduation"],
-    visionTitle: "🚀 Career vision",
-    vision: ["Short term: Apply my knowledge at the Brazilian Chamber of Deputies while learning, growing and creating real value.", "Medium term: Specialize in Data Engineering and Machine Learning, building robust pipelines and models with measurable impact.", "Long term: Lead AI and Data Science projects in large organizations, or build data-driven technology solutions as an entrepreneur.", "Languages: Intermediate English in development, with regular contact with technical documentation and content."],
-    skillTitles: ["🐍 Programming Languages", "🔬 Data Analysis & Manipulation", "📊 Data Visualization", "🤖 Machine Learning", "⚙️ DevOps & Deployment", "🗄️ Databases"],
-    badgeTranslations: {"Excel Avançado": "Advanced Excel", "Mineração de Dados": "Data Mining", "Modelagem Preditiva": "Predictive Modeling", "Redes Neurais": "Neural Networks", "Regressão & Classificação": "Regression & Classification", "Automação": "Automation", "Pyteste": "Pytest"},
-    timelineDates: ["Jul/2026", "Jun/2026 – current", "Dec/2025", "2022 – 2026 (in progress)", "2024", "2024", "2024", "2019 – 2022", "2018"],
-    timelineSubs: ["CEUB · 900 hours", "Brazilian Chamber of Deputies · Brasília, Brazil", "CEUB · 300 hours", "University Center of Brasília — UniCEUB · Brasília, Brazil", "CEUB · 750-hour intermediate certification", "Alura — 6 completed courses · Python, Pandas, NumPy", "ENAP — National School of Public Administration", "CEUB · Brasília, Brazil", "Leonardo da Vinci Educational Center · Brasília, Brazil"],
-    certTitles: ["Data Science Analysis — 900h", "University Internship — Orientation", "Data Science Development — 300h", "Machine Learning Classification", "Power BI Desktop: My First Dashboard", "Intermediate Excel", "Data Science Basics — 750h", "Data Science: Analysis and Visualization", "Pandas: Getting to Know the Library", "NumPy: Efficient Numerical Analysis", "Python for Data Science: First Steps"],
-    certOrgs: ["CEUB · Jul/2026 ⭐ Newest", "Brazilian Chamber of Deputies · Jul/2026 · 11h", "CEUB · Dec/2025", "Alura · Oct/2025", "Alura · Jul/2025", "ENAP · Mar/2025", "UniCEUB · Apr/2024", "Alura · Jun/2024", "Alura · May/2024", "Alura · Mar/2024", "Alura · Feb/2024 · +4 courses in the series"],
-    projectStatuses: ["Completed", "In progress", "Academic", "Completed", "Completed", "Academic", "To complete"],
-    projectLinks: ["View profile →", "Follow on profile →", "View profile →", "View on GitHub →", "View on GitHub →", "View on GitHub →", "View on GitHub →"],
-    projectTitles: ["Energy Sector Analysis — Dashboard with 50k+ Records", "Interactive Data Exploration App with Streamlit", "ML Classification & Regression — 87% Accuracy", "TCG Proxy Card Printer (Magic: The Gathering)", "D&D 5e Character Sheet API", "Data Science & Machine Learning", "Motoar"],
-    projectDescriptions: ["Dashboards and reports built with Python and Power BI using energy-sector datasets with more than 50,000 records. I automated data collection and cleaning with Pandas, turning raw data into strategic insights.", "Interactive web applications for data exploration with real-time visualizations. Using Streamlit, I build interfaces where users can filter, explore and interpret data without coding, making analysis more accessible.", "Classification and regression models with Scikit-learn and TensorFlow, reaching 87% accuracy on the test set. The pipeline includes preprocessing, feature engineering, training, cross-validation and metric interpretation.", "An automated Python tool that generates print-ready PDF sheets with Magic: The Gathering proxies. An open-source project made by the community for the community.", "A FastAPI REST API for automated D&D 5e character sheet generation. It receives JSON data and fills the official PDF automatically.", "A central study repository with machine learning algorithms, exploratory analysis notebooks and statistical scripts showing my practical academic growth at CEUB.", "An air-quality monitoring system with a medallion architecture and recommendations for motorcyclists based on environmental and weather conditions."],
-    education: ["Intermediate certification in Data Science Analysis", "Intern", "Intermediate certification in Data Science Development", "BSc in Data Science and Machine Learning", "Data Science Basics", "Python for Data Science track", "Introduction to Excel", "Incomplete Law degree", "High school completed"],
-    contactTag: "Let's talk",
-    contactDesc: "Open to collaborative projects, networking and knowledge exchange. If you made it this far, we already have something in common: an interest in data.",
-    contactLabels: ["LinkedIn", "GitHub", "Email", "WhatsApp"],
-    footer: "Built with 💻 and ☕ by Rafael Brown · Data Science · CEUB · Brasília, Brazil"
+    typewriter: [
+      "Junior Data Analyst",
+      "Junior BI Analyst",
+      "Junior Data Scientist",
+      "Python · SQL · Power BI · ML",
+      "RAG · NLP · AI Agents"
+    ],
+    "nav.experience": "Experience",
+    "nav.about": "About",
+    "nav.skills": "Skills",
+    "nav.projects": "Projects",
+    "nav.education": "Education",
+    "nav.contact": "Contact",
+
+    "hero.badge": "Intern at the Brazilian Chamber of Deputies · Available Jan/2027",
+    "hero.desc": "<strong>Data Science &amp; Analytics Intern</strong> at the Parliamentary Ombudsman of the Brazilian Chamber of Deputies and BSc student in <strong>Data Science &amp; Machine Learning</strong> at UniCEUB (2026). Turning raw data into executive dashboards, data pipelines, predictive models, and <strong>RAG &amp; NLP</strong> solutions — <strong>available for Junior roles starting in January</strong>.",
+    "hero.ctaProjects": "Explore projects",
+    "hero.ctaCv": "Download CV (PDF)",
+    "hero.ctaContact": "Get in touch",
+
+    "profile.award": "Innovation Highlight Award · UniCEUB",
+    "profile.currentLabel": "Current role",
+    "profile.currentValue": "Chamber of Deputies",
+    "profile.locationLabel": "Location",
+    "profile.locationValue": "Brasília, Brazil",
+    "profile.availLabel": "Availability",
+    "profile.availValue": "Junior · Jan/2027",
+
+    "kpi.records": "Records in pipelines & BI",
+    "kpi.accuracy": "ML model accuracy",
+    "kpi.award": "Pytest tests · MotoAR",
+    "kpi.certs": "Certifications & courses",
+
+    "exp.eyebrow": "Public sector experience",
+    "exp.title": "Professional <span class=\"gradient-text\">Experience</span>",
+    "exp.subtitle": "Hands-on work with corporate data flows, analytical automation, and executive dashboards for decision-making.",
+    "exp.role": "Data Science & Analytics Intern",
+    "exp.org": "Brazilian Chamber of Deputies — Parliamentary Ombudsman · Brasília, Brazil",
+    "exp.period": "Jun/2026 – Dec/2026 · Ongoing",
+    "exp.b1": "Structuring, cleaning, and monitoring corporate data flows and requests within the Parliamentary Ombudsman of Brazil's Legislative Branch.",
+    "exp.b2": "Writing and maintaining SQL queries and Python scripts to automate analytical and operational workflows.",
+    "exp.b3": "Building dynamic Power BI dashboards and executive reports to streamline indicator and citizen-request tracking for leadership.",
+    "exp.b4": "Applying information security standards, compliance, data governance, and visualization usability best practices.",
+    "exp.tagGov": "Data Governance",
+    "exp.tagSec": "Information Security",
+
+    "about.eyebrow": "Professional profile",
+    "about.title": "About <span class=\"gradient-text\">Me</span>",
+    "about.p1": "Hello! I am <strong>Rafael Mascarenhas Brown de Andrade</strong>, completing my BSc in <strong>Data Science and Machine Learning at UniCEUB</strong> (2026), based in Brasília, Brazil. My focus is turning raw data into actionable intelligence with technical rigor and executive clarity.",
+    "about.p2": "At the <strong>Parliamentary Ombudsman of the Brazilian Chamber of Deputies</strong>, I work daily across the real data lifecycle: extraction and transformation with <strong>Python and SQL</strong>, strategic dashboards in <strong>Power BI</strong>, and strict adherence to governance, compliance, and information integrity.",
+    "about.p3": "Across my recent GitHub projects, I combined <strong>Data Engineering, Machine Learning, and Generative AI</strong>: from <strong>MotoAR</strong> (Parquet Medallion Architecture, XGBoost, MLflow, 76 Pytest tests, React 19, and Kubernetes — winner of the <strong>UniCEUB Innovation Highlight Award</strong>) to <strong>Multi-Agent RAG</strong> systems with <strong>Qdrant, LangChain, n8n, BERTimbau, and GLiNER</strong> and containerized document APIs in <strong>FastAPI + Docker</strong>.",
+    "about.p4": "As my internship concludes in December 2026, I am <strong>available starting in January</strong> for <strong>Junior Data Analyst, Junior BI Analyst, or Junior Data Scientist</strong> roles.",
+
+    "vision.title": "Career Direction",
+    "vision.v1": "<strong>Short term:</strong> Wrap up my internship at the Brazilian Chamber of Deputies in Dec/2026 and start in January as a Junior Data, BI, or Data Science professional.",
+    "vision.v2": "<strong>Medium term:</strong> Deepen my expertise in Data Engineering, MLOps, and Generative AI systems (RAG &amp; Agents), delivering reliable production pipelines.",
+    "vision.v3": "<strong>Long term:</strong> Lead Data and AI initiatives in evidence-driven organizations or build analytical products of my own.",
+    "vision.v4": "<strong>Languages:</strong> Intermediate English — comfortable reading technical documentation, papers, and specialized tools.",
+
+    "skills.eyebrow": "Technical capabilities",
+    "skills.title": "Stack &amp; <span class=\"gradient-text\">Tools</span>",
+    "skills.c1": "Languages & Formats",
+    "skills.c2": "Visualization & BI",
+    "skills.c3": "Analytics & Machine Learning",
+    "skills.c4": "GenAI, RAG & NLP",
+    "skills.c5": "Engineering, MLOps & APIs",
+    "skills.c6": "Databases & Storage",
+
+    "tag.predictive": "Predictive Modeling",
+    "tag.medallion": "Medallion Architecture",
+
+    "projects.eyebrow": "Technical portfolio",
+    "projects.title": "Featured <span class=\"gradient-text\">Projects</span>",
+    "projects.viewGithub": "View repository on GitHub",
+
+    "filter.all": "All",
+    "filter.bi": "Data & BI",
+    "filter.ml": "ML & AI / RAG",
+    "filter.eng": "Engineering & APIs",
+
+    "status.done": "Completed",
+    "status.academic": "Academic",
+
+    "p.motoar.status": "Innovation Highlight · UniCEUB",
+    "p.motoar.title": "MotoAR — Air Quality & Forecasting Platform (DF)",
+    "p.motoar.desc": "End-to-end platform combining real <strong>INMET (8,280 records)</strong> and <strong>IQAir (36,301 readings)</strong> data in a <strong>Parquet Medallion pipeline</strong> with <strong>16 data quality checks</strong> and an <strong>XGBoost</strong> model producing a <strong>0–100 MotoAR Score</strong> and PPE recommendations for riders. Governance with <strong>MLflow</strong>, <strong>76 Pytest tests</strong>, <strong>React 19 + Streamlit</strong> dashboards, and <strong>Kubernetes</strong> manifests.",
+    "p.motoar.archTitle": "Data Pipeline · Medallion",
+    "p.motoar.bronze": "INMET (8,280) + IQAir (36,301)",
+    "p.motoar.silver": "Cleaning + 16 Quality Checks",
+    "p.motoar.gold": "XGBoost · 0–100 Score · React & Streamlit",
+    "p.motoar.awardDate": "Awarded · Jul/2026",
+
+    "p.pln.title": "Multi-Agent RAG System, Vector Search & NLP",
+    "p.pln.desc": "Web app for <strong>RAG and Multi-Agent Chat</strong> with dense vector search and citation auditing in <strong>Qdrant</strong> (UMAP), <strong>n8n</strong> orchestration with <strong>PostgreSQL</strong> session memory, <strong>LangChain</strong>, OpenAI/Gemini, and Portuguese NER (<strong>GLiNER + BERTimbau</strong> &amp; spaCy) orchestrated via <strong>Docker Compose</strong>.",
+
+    "p.docx.title": "DOCX Filler API (FastAPI + Docker)",
+    "p.docx.desc": "Production REST API in <strong>FastAPI</strong> and <strong>Pydantic</strong> that extracts <code>{field}</code> placeholders from Word documents (paragraphs, nested tables, headers, and footers) and fills them in memory via JSON while <strong>preserving 100% of original formatting</strong>, featuring <code>strict</code> mode (HTTP 422) and Swagger.",
+
+    "p.energy.title": "Energy Sector Analysis — Dashboard (55k+)",
+    "p.energy.desc": "<strong>Python/Pandas</strong> ETL pipeline with category imputation and <strong>IQR</strong> outlier handling on a <strong>55,000+ record</strong> dataset. Interactive <strong>Streamlit/Plotly</strong> dashboard with clean output ready for <strong>Power BI</strong>.",
+
+    "p.ml.title": "Classification, Regression & ML Studies (87% Acc.)",
+    "p.ml.desc": "End-to-end predictive modeling workflow using <strong>Scikit-Learn</strong> and <strong>TensorFlow</strong> reaching <strong>87% accuracy</strong>: exploratory analysis, feature engineering, cross-validation, and evaluation focused on <strong>F1-score</strong> and <strong>ROC-AUC</strong>.",
+
+    "p.nosql.title": "NoSQL & MLOps Labs in Docker",
+    "p.nosql.desc": "Containerized <strong>Docker Compose</strong> architectures integrating <strong>MongoDB, Redis, Cassandra, and Neo4j</strong>, <strong>MinIO</strong> object storage, Flask APIs, and an <strong>MLOps</strong> workflow for ML model serving and lifecycle management.",
+
+    "p.api.title": "D&D 5e Character Sheet API (FastAPI)",
+    "p.api.desc": "RESTful API built with <strong>FastAPI</strong> and structured <strong>JSON</strong> validation schemas for automated official PDF sheet generation and document workflow automation.",
+
+    "edu.eyebrow": "Academic foundation & achievements",
+    "edu.title": "Education &amp; <span class=\"gradient-text\">Certifications</span>",
+    "edu.colTimeline": "Timeline",
+    "edu.colCerts": "Awards & certifications",
+
+    "tl.1.date": "Jun/2026 – Dec/2026 (ongoing)",
+    "tl.1.title": "Data Science & Analytics Intern",
+    "tl.1.sub": "Brazilian Chamber of Deputies — Parliamentary Ombudsman · Brasília, Brazil",
+    "tl.2.date": "Jul/2026",
+    "tl.2.title": "Innovation Highlight Award (MotoAR)",
+    "tl.2.sub": "UniCEUB · Recognition for technological innovation",
+    "tl.3.date": "Jul/2026",
+    "tl.3.title": "Intermediate Certification in Data Science Analysis",
+    "tl.3.sub": "UniCEUB · 900 hours",
+    "tl.4.date": "2026",
+    "tl.4.title": "Data Visualization & Information Security",
+    "tl.4.sub": "Chamber of Deputies / CEFOR · 26 hours (15h + 11h)",
+    "tl.5.date": "Dec/2025",
+    "tl.5.title": "Intermediate Certification in Data Science Development",
+    "tl.5.sub": "UniCEUB · 300 hours",
+    "tl.6.date": "2022 – 2026 (expected)",
+    "tl.6.title": "BSc in Data Science and Machine Learning",
+    "tl.6.sub": "University Center of Brasília — UniCEUB · Brasília, Brazil",
+    "tl.7.date": "2024",
+    "tl.7.title": "Data Science Basics (750h) & Python Track",
+    "tl.7.sub": "UniCEUB · Alura (6 courses) · ENAP (Excel)",
+    "tl.8.date": "2019 – 2022",
+    "tl.8.title": "Law Degree (incomplete)",
+    "tl.8.sub": "UniCEUB · Brasília, Brazil",
+
+    "cert.1.title": "Innovation Highlight Award (MotoAR)",
+    "cert.1.org": "UniCEUB · Jul/2026 · Award",
+    "cert.2.title": "Data Visualization — 15h",
+    "cert.2.org": "Brazilian Chamber of Deputies / CEFOR · 2026",
+    "cert.3.title": "Information Security & Orientation — 11h",
+    "cert.3.org": "Brazilian Chamber of Deputies / CEFOR · 2026",
+    "cert.4.title": "Data Science Analysis (900h) & Development (300h)",
+    "cert.4.org": "UniCEUB · Dec/2025 – Jul/2026",
+    "cert.5.title": "ML Classification & Power BI Desktop",
+    "cert.5.org": "Alura · Jul/2025 – Oct/2025",
+    "cert.6.title": "Intermediate & Introductory Excel",
+    "cert.6.org": "ENAP — National School of Public Administration · 2024–2025",
+    "cert.7.title": "Data Science Basics (750h) & Python Track (Pandas, NumPy)",
+    "cert.7.org": "UniCEUB & Alura · 2024 · +6 courses in track",
+
+    "contact.eyebrow": "Available starting in January",
+    "contact.title": "Let's build <span class=\"gradient-text\">with data?</span>",
+    "contact.desc": "Available starting in January 2027 for Junior Data Analyst, Junior BI Analyst, or Junior Data Scientist roles — as well as collaborative projects and networking in data.",
+    "contact.email": "Email",
+
+    "footer.text": "Built by <span class=\"footer-highlight\">Rafael Mascarenhas Brown de Andrade</span> · Data Science, BI &amp; AI · UniCEUB · Brasília, Brazil"
   },
+
   es: {
-    nav: ["Sobre mí", "Habilidades", "Proyectos", "Formación", "Contacto"],
-    badge: "Pasante en la Cámara de Diputados · Brasilia, Brasil",
-    heroDesc: "Pasante en la Cámara de Diputados y estudiante de Ciencia de Datos y Machine Learning en CEUB, aplicando Python, SQL, Power BI y análisis de datos en proyectos académicos y profesionales.",
-    buttons: ["Ver mis proyectos ↓", "Descargar CV ↓", "Contactarme"],
-    typewriter: ["Estudiante de Ciencia de Datos", "CEUB — Brasilia, Brasil", "Analista de Datos en formación", "Ingeniero de Datos en construcción", "Entusiasta de Machine Learning"],
-    sectionTags: ["Sobre mí", "Stack técnico", "Lo que estoy construyendo", "Trayectoria académica", "Hablemos"],
-    sectionTitles: ["Sobre <span class=\"gradient-text\">Mí</span>", "Habilidades & <span class=\"gradient-text\">Herramientas</span>", "Proyectos & <span class=\"gradient-text\">Trabajos</span>", "Formación & <span class=\"gradient-text\">Certificaciones</span>", "Ponte en <span class=\"gradient-text\">Contacto</span>"],
-    about: ["¡Hola! Soy Rafael Mascarenhas Brown de Andrade, de Brasilia, Brasil. Estudio Ciencia de Datos y Machine Learning en CEUB y espero graduarme en 2026.", "Actualmente soy pasante en la Cámara de Diputados, donde amplío mi experiencia profesional y conozco los procesos, sistemas y soluciones corporativas del Poder Legislativo. Mi objetivo es crecer en análisis e ingeniería de datos, aportando soluciones basadas en evidencia.", "Tengo experiencia práctica con Python, SQL, R y Power BI, aplicándolos en proyectos reales: desde dashboards con más de 50.000 registros hasta modelos de Machine Learning con 87% de precisión. Estoy profundizando mis estudios en Deep Learning y aplicaciones de datos con FastAPI y Streamlit.", "Me mueve la curiosidad y el impacto real que los datos pueden generar en decisiones estratégicas. Quiero crear soluciones que conviertan datos en resultados claros."],
-    stats: ["Cursos certificados", "Precisión en ML", "Registros analizados", "Graduación prevista"],
-    visionTitle: "🚀 Visión profesional",
-    vision: ["Corto plazo: Aplicar mis conocimientos en la Cámara de Diputados mientras aprendo, crezco y genero valor real.", "Mediano plazo: Especializarme en Ingeniería de Datos y Machine Learning, construyendo pipelines robustos y modelos con impacto medible.", "Largo plazo: Liderar proyectos de IA y Data Science en grandes organizaciones o crear soluciones tecnológicas basadas en datos.", "Idiomas: Inglés intermedio en desarrollo, con contacto frecuente con documentación y contenido técnico."],
-    skillTitles: ["🐍 Lenguajes de Programación", "🔬 Análisis y Manipulación de Datos", "📊 Visualización de Datos", "🤖 Machine Learning", "⚙️ DevOps y Deploy", "🗄️ Bases de Datos"],
-    badgeTranslations: {"Excel Avançado": "Excel Avanzado", "Mineração de Dados": "Minería de Datos", "Modelagem Preditiva": "Modelado Predictivo", "Redes Neurais": "Redes Neuronales", "Regressão & Classificação": "Regresión y Clasificación", "Automação": "Automatización", "Pyteste": "Pytest"},
-    timelineDates: ["Jul/2026", "Jun/2026 – actual", "Dic/2025", "2022 – 2026 (en curso)", "2024", "2024", "2024", "2019 – 2022", "2018"],
-    timelineSubs: ["CEUB · 900 horas", "Cámara de Diputados · Brasilia, Brasil", "CEUB · 300 horas", "Centro Universitario de Brasilia — UniCEUB · Brasilia, Brasil", "CEUB · Certificación intermedia de 750 horas", "Alura — 6 cursos completados · Python, Pandas, NumPy", "ENAP — Escuela Nacional de Administración Pública", "CEUB · Brasilia, Brasil", "Centro Educativo Leonardo da Vinci · Brasilia, Brasil"],
-    certTitles: ["Data Science Analysis — 900h", "Pasantía Universitaria — Ambientación", "Data Science Development — 300h", "Clasificación con Machine Learning", "Power BI Desktop: Mi Primer Dashboard", "Excel Intermedio", "Data Science Basics — 750h", "Data Science: Análisis y Visualización", "Pandas: Conociendo la Biblioteca", "NumPy: Análisis Numérico Eficiente", "Python para Data Science: Primeros Pasos"],
-    certOrgs: ["CEUB · Jul/2026 ⭐ Más reciente", "Cámara de Diputados · Jul/2026 · 11h", "CEUB · Dic/2025", "Alura · Oct/2025", "Alura · Jul/2025", "ENAP · Mar/2025", "UniCEUB · Abr/2024", "Alura · Jun/2024", "Alura · May/2024", "Alura · Mar/2024", "Alura · Feb/2024 · +4 cursos en la serie"],
-    projectStatuses: ["Concluido", "En desarrollo", "Académico", "Concluido", "Concluido", "Académico", "Por concluir"],
-    projectLinks: ["Ver perfil →", "Seguir en el perfil →", "Ver perfil →", "Ver en GitHub →", "Ver en GitHub →", "Ver en GitHub →", "Ver en GitHub →"],
-    projectTitles: ["Análisis del Sector Energético — Dashboard con +50k Registros", "App Interactiva de Exploración de Datos con Streamlit", "Clasificación y Regresión con ML — 87% de Precisión", "TCG Proxy Card Printer (Magic: The Gathering)", "D&D 5e Character Sheet API", "Ciencia de Datos y Machine Learning", "Motoar"],
-    projectDescriptions: ["Dashboards e informes con Python y Power BI sobre datasets del sector energético con más de 50.000 registros. Automaticé la recolección y limpieza con Pandas, convirtiendo datos brutos en insights estratégicos.", "Aplicaciones web interactivas para explorar datos con visualizaciones en tiempo real. Con Streamlit, creo interfaces donde el usuario filtra, explora e interpreta datos sin programar, haciendo el análisis más accesible.", "Modelos de clasificación y regresión con Scikit-learn y TensorFlow, alcanzando 87% de precisión en el conjunto de prueba. El pipeline incluye preprocesamiento, feature engineering, entrenamiento, validación cruzada e interpretación de métricas.", "Herramienta automatizada en Python que genera hojas PDF listas para imprimir con proxies de Magic: The Gathering. Un proyecto open-source hecho por la comunidad y para la comunidad.", "API REST construida con FastAPI para generar automáticamente fichas de personaje de D&D 5e. Recibe datos JSON y completa el PDF oficial automáticamente.", "Repositorio central de estudios con algoritmos de machine learning, notebooks de análisis exploratorio y scripts estadísticos que muestran mi evolución académica práctica en CEUB.", "Sistema de monitoreo de la calidad del aire con arquitectura medallón y sugerencias para motociclistas según condiciones ambientales y meteorológicas."],
-    education: ["Certificación intermedia en Data Science Analysis", "Pasante", "Certificación intermedia en Data Science Development", "Licenciatura en Ciencia de Datos y Machine Learning", "Data Science Basics", "Trayectoria de Python para Data Science", "Introducción a Excel", "Licenciatura en Derecho incompleta", "Educación secundaria concluida"],
-    contactTag: "Hablemos",
-    contactDesc: "Estoy abierto a proyectos colaborativos, networking e intercambio de conocimientos. Si llegaste hasta aquí, ya tenemos algo en común: el interés por los datos.",
-    contactLabels: ["LinkedIn", "GitHub", "Correo", "WhatsApp"],
-    footer: "Desarrollado con 💻 y ☕ por Rafael Brown · Ciencia de Datos · CEUB · Brasilia, Brasil"
+    typewriter: [
+      "Analista de Datos Júnior",
+      "Analista de BI Júnior",
+      "Científico de Datos Júnior",
+      "Python · SQL · Power BI · ML",
+      "RAG · NLP · Agentes de IA"
+    ],
+    "nav.experience": "Experiencia",
+    "nav.about": "Sobre mí",
+    "nav.skills": "Skills",
+    "nav.projects": "Proyectos",
+    "nav.education": "Formación",
+    "nav.contact": "Contacto",
+
+    "hero.badge": "Pasante en la Cámara de Diputados · Disponible en Ene/2027",
+    "hero.desc": "Pasante de <strong>Ciencia y Análisis de Datos</strong> en la Defensoría Parlamentaria de la Cámara de Diputados y estudiante de <strong>Ciencia de Datos y Machine Learning</strong> en UniCEUB (2026). Transformo datos brutos en dashboards ejecutivos, pipelines de datos, modelos predictivos y soluciones con <strong>RAG y NLP</strong> — <strong>disponible para puestos Júnior a partir de enero</strong>.",
+    "hero.ctaProjects": "Explorar proyectos",
+    "hero.ctaCv": "Descargar CV (PDF)",
+    "hero.ctaContact": "Contactarme",
+
+    "profile.award": "Premio Destaque en Innovación · UniCEUB",
+    "profile.currentLabel": "Rol actual",
+    "profile.currentValue": "Cámara de Diputados",
+    "profile.locationLabel": "Ubicación",
+    "profile.locationValue": "Brasilia, Brasil",
+    "profile.availLabel": "Disponibilidad",
+    "profile.availValue": "Júnior · Ene/2027",
+
+    "kpi.records": "Registros en pipelines y BI",
+    "kpi.accuracy": "Precisión en modelos ML",
+    "kpi.award": "Pruebas Pytest · MotoAR",
+    "kpi.certs": "Certificaciones y cursos",
+
+    "exp.eyebrow": "Experiencia en el sector público",
+    "exp.title": "Experiencia <span class=\"gradient-text\">Profesional</span>",
+    "exp.subtitle": "Trabajo práctico con datos corporativos, automatización analítica y paneles ejecutivos para la toma de decisiones.",
+    "exp.role": "Pasante de Ciencia y Análisis de Datos",
+    "exp.org": "Cámara de Diputados — Defensoría Parlamentaria · Brasilia, Brasil",
+    "exp.period": "Jun/2026 – Dic/2026 · En curso",
+    "exp.b1": "Estructuración, limpieza y monitoreo de flujos y demandas de datos corporativos en la Defensoría Parlamentaria del Poder Legislativo.",
+    "exp.b2": "Creación y mantenimiento de consultas SQL y scripts en Python para automatizar procesos analíticos y operativos.",
+    "exp.b3": "Desarrollo de paneles dinámicos e informes ejecutivos en Power BI, agilizando el seguimiento de indicadores y solicitudes por gestores.",
+    "exp.b4": "Aplicación de normas de seguridad de la información, cumplimiento, gobernanza y buenas prácticas de visualización y usabilidad de datos.",
+    "exp.tagGov": "Gobernanza de Datos",
+    "exp.tagSec": "Seguridad de la Información",
+
+    "about.eyebrow": "Perfil profesional",
+    "about.title": "Sobre <span class=\"gradient-text\">Mí</span>",
+    "about.p1": "¡Hola! Soy <strong>Rafael Mascarenhas Brown de Andrade</strong>, estudiante de último año de <strong>Ciencia de Datos y Machine Learning en UniCEUB</strong> (2026), en Brasilia, Brasil. Mi enfoque es convertir datos brutos en inteligencia accionable con rigor técnico y claridad ejecutiva.",
+    "about.p2": "En la <strong>Defensoría Parlamentaria de la Cámara de Diputados</strong> trabajo diariamente en el ciclo real de los datos: extracción y tratamiento con <strong>Python y SQL</strong>, dashboards estratégicos en <strong>Power BI</strong> y estricto cumplimiento de gobernanza e integridad de la información.",
+    "about.p3": "En mis proyectos recientes en GitHub integré <strong>Ingeniería de Datos, Machine Learning e IA Generativa</strong>: desde <strong>MotoAR</strong> (Arquitectura Medallón en Parquet, XGBoost, MLflow, 76 pruebas Pytest, React 19 y Kubernetes — premiado con el <strong>Destaque en Innovación UniCEUB</strong>) hasta sistemas <strong>RAG Multi-Agente</strong> con <strong>Qdrant, LangChain, n8n, BERTimbau y GLiNER</strong> y APIs documentales en <strong>FastAPI + Docker</strong>.",
+    "about.p4": "Al finalizar la pasantía en diciembre de 2026, estaré <strong>disponible a partir de enero</strong> para oportunidades como <strong>Analista de Datos Júnior, Analista de BI Júnior o Científico de Datos Júnior</strong>.",
+
+    "vision.title": "Dirección Profesional",
+    "vision.v1": "<strong>Corto plazo:</strong> Concluir el ciclo en la Cámara de Diputados en dic/2026 e iniciar en enero como Analista de Datos, BI o Científico de Datos Júnior.",
+    "vision.v2": "<strong>Mediano plazo:</strong> Profundizar en Ingeniería de Datos, MLOps y Sistemas de IA Generativa (RAG y Agentes), entregando pipelines confiables en producción.",
+    "vision.v3": "<strong>Largo plazo:</strong> Liderar iniciativas de Datos e IA en organizaciones orientadas a evidencias o crear productos analíticos propios.",
+    "vision.v4": "<strong>Idiomas:</strong> Inglés intermedio — lectura fluida de documentación técnica, artículos y herramientas especializadas.",
+
+    "skills.eyebrow": "Competencias técnicas",
+    "skills.title": "Stack y <span class=\"gradient-text\">Herramientas</span>",
+    "skills.c1": "Lenguajes y Formatos",
+    "skills.c2": "Visualización y BI",
+    "skills.c3": "Análisis y Machine Learning",
+    "skills.c4": "IA Generativa, RAG y NLP",
+    "skills.c5": "Ingeniería, MLOps y APIs",
+    "skills.c6": "Bases de Datos y Storage",
+
+    "tag.predictive": "Modelado Predictivo",
+    "tag.medallion": "Arquitectura Medallón",
+
+    "projects.eyebrow": "Portafolio técnico",
+    "projects.title": "Proyectos <span class=\"gradient-text\">Destacados</span>",
+    "projects.viewGithub": "Ver repositorio en GitHub",
+
+    "filter.all": "Todos",
+    "filter.bi": "Datos y BI",
+    "filter.ml": "ML e IA / RAG",
+    "filter.eng": "Ingeniería y APIs",
+
+    "status.done": "Concluido",
+    "status.academic": "Académico",
+
+    "p.motoar.status": "Destaque en Innovación · UniCEUB",
+    "p.motoar.title": "MotoAR — Plataforma de Calidad del Aire y Predicción (DF)",
+    "p.motoar.desc": "Plataforma completa que combina datos reales de <strong>INMET (8.280 registros)</strong> e <strong>IQAir (36.301 lecturas)</strong> en un pipeline <strong>Medallón (Parquet)</strong> con <strong>16 validaciones de calidad</strong> y modelo <strong>XGBoost</strong> generando un <strong>Score MotoAR 0–100</strong> y recomendación de EPP para motociclistas. Gobernanza en <strong>MLflow</strong>, <strong>76 pruebas Pytest</strong>, dashboards <strong>React 19 + Streamlit</strong> e infra en <strong>Kubernetes</strong>.",
+    "p.motoar.archTitle": "Data Pipeline · Medallón",
+    "p.motoar.bronze": "INMET (8.280) + IQAir (36.301)",
+    "p.motoar.silver": "Limpieza + 16 Quality Checks",
+    "p.motoar.gold": "XGBoost · Score 0–100 · React y Streamlit",
+    "p.motoar.awardDate": "Premiado · Jul/2026",
+
+    "p.pln.title": "Sistema RAG Multi-Agente, Búsqueda Vectorial y NLP",
+    "p.pln.desc": "Aplicación web de <strong>RAG y Chat Multi-Agente</strong> con búsqueda vectorial densa y auditoría de citas en <strong>Qdrant</strong> (UMAP), orquestación <strong>n8n</strong> con memoria en <strong>PostgreSQL</strong>, <strong>LangChain</strong>, OpenAI/Gemini y NER en portugués (<strong>GLiNER + BERTimbau</strong> y spaCy) en <strong>Docker Compose</strong>.",
+
+    "p.docx.title": "API de Rellenado de DOCX (FastAPI + Docker)",
+    "p.docx.desc": "API REST de producción en <strong>FastAPI</strong> y <strong>Pydantic</strong> que extrae marcadores <code>{campo}</code> de documentos Word (párrafos, tablas anidadas, encabezados y pies de página) y los rellena en memoria vía JSON <strong>preservando el 100% del formato original</strong>, con modo <code>strict</code> (HTTP 422) y Swagger.",
+
+    "p.energy.title": "Análisis del Sector Energético — Dashboard (+55k)",
+    "p.energy.desc": "Pipeline ETL en <strong>Python/Pandas</strong> con imputación por categoría y manejo de outliers con <strong>IQR</strong> sobre <strong>+55.000 registros</strong>. Dashboard interactivo en <strong>Streamlit/Plotly</strong> y salida estructurada lista para <strong>Power BI</strong>.",
+
+    "p.ml.title": "Clasificación, Regresión y Estudios ML (87% Precisión)",
+    "p.ml.desc": "Ciclo completo de modelado predictivo con <strong>Scikit-Learn</strong> y <strong>TensorFlow</strong> alcanzando <strong>87% de precisión</strong>: análisis exploratorio, ingeniería de features, validación cruzada y evaluación en <strong>F1-score</strong> y <strong>ROC-AUC</strong>.",
+
+    "p.nosql.title": "Laboratorios NoSQL y MLOps en Docker",
+    "p.nosql.desc": "Arquitecturas en contenedores con <strong>Docker Compose</strong> integrando <strong>MongoDB, Redis, Cassandra y Neo4j</strong>, almacenamiento <strong>MinIO</strong>, APIs Flask y flujo de <strong>MLOps</strong> para serving y ciclo de vida de modelos de ML.",
+
+    "p.api.title": "API de Generación de Fichas D&D 5e (FastAPI)",
+    "p.api.desc": "API RESTful construida en <strong>FastAPI</strong> con esquemas de validación estructurada en <strong>JSON</strong> para generar fichas oficiales en PDF y automatizar el procesamiento documental.",
+
+    "edu.eyebrow": "Base académica y logros",
+    "edu.title": "Formación y <span class=\"gradient-text\">Certificaciones</span>",
+    "edu.colTimeline": "Línea de tiempo",
+    "edu.colCerts": "Premios y certificaciones",
+
+    "tl.1.date": "Jun/2026 – Dic/2026 (en curso)",
+    "tl.1.title": "Pasante de Ciencia y Análisis de Datos",
+    "tl.1.sub": "Cámara de Diputados — Defensoría Parlamentaria · Brasilia, Brasil",
+    "tl.2.date": "Jul/2026",
+    "tl.2.title": "Premio Destaque en Innovación (MotoAR)",
+    "tl.2.sub": "UniCEUB · Reconocimiento por innovación tecnológica",
+    "tl.3.date": "Jul/2026",
+    "tl.3.title": "Certificación Intermedia en Data Science Analysis",
+    "tl.3.sub": "UniCEUB · 900 horas",
+    "tl.4.date": "2026",
+    "tl.4.title": "Visualización de Datos y Seguridad de la Información",
+    "tl.4.sub": "Cámara de Diputados / CEFOR · 26 horas (15h + 11h)",
+    "tl.5.date": "Dic/2025",
+    "tl.5.title": "Certificación Intermedia en Data Science Development",
+    "tl.5.sub": "UniCEUB · 300 horas",
+    "tl.6.date": "2022 – 2026 (previsto)",
+    "tl.6.title": "Licenciatura en Ciencia de Datos y Machine Learning",
+    "tl.6.sub": "Centro Universitario de Brasilia — UniCEUB · Brasilia, Brasil",
+    "tl.7.date": "2024",
+    "tl.7.title": "Data Science Basics (750h) e Inmersión Python",
+    "tl.7.sub": "UniCEUB · Alura (6 cursos) · ENAP (Excel)",
+    "tl.8.date": "2019 – 2022",
+    "tl.8.title": "Licenciatura en Derecho (incompleta)",
+    "tl.8.sub": "UniCEUB · Brasilia, Brasil",
+
+    "cert.1.title": "Premio Destaque en Innovación (MotoAR)",
+    "cert.1.org": "UniCEUB · Jul/2026 · Premio",
+    "cert.2.title": "Visualización de Datos — 15h",
+    "cert.2.org": "Cámara de Diputados / CEFOR · 2026",
+    "cert.3.title": "Seguridad de la Información y Ambientación — 11h",
+    "cert.3.org": "Cámara de Diputados / CEFOR · 2026",
+    "cert.4.title": "Data Science Analysis (900h) y Development (300h)",
+    "cert.4.org": "UniCEUB · Dic/2025 – Jul/2026",
+    "cert.5.title": "Clasificación con Machine Learning y Power BI Desktop",
+    "cert.5.org": "Alura · Jul/2025 – Oct/2025",
+    "cert.6.title": "Excel Intermedio e Introducción a Excel",
+    "cert.6.org": "ENAP — Escuela Nacional de Administración Pública · 2024–2025",
+    "cert.7.title": "Data Science Basics (750h) y Ruta Python (Pandas, NumPy)",
+    "cert.7.org": "UniCEUB y Alura · 2024 · +6 cursos en la ruta",
+
+    "contact.eyebrow": "Disponible a partir de enero",
+    "contact.title": "¿Construimos <span class=\"gradient-text\">con datos?</span>",
+    "contact.desc": "Disponible a partir de enero de 2027 para oportunidades como Analista de Datos Júnior, Analista de BI Júnior o Científico de Datos Júnior — además de proyectos colaborativos y networking en datos.",
+    "contact.email": "Correo",
+
+    "footer.text": "Desarrollado por <span class=\"footer-highlight\">Rafael Mascarenhas Brown de Andrade</span> · Ciencia de Datos, BI e IA · UniCEUB · Brasilia, Brasil"
   }
 };
 
-function setLanguageList(selector, values, property = "textContent") {
-  document.querySelectorAll(selector).forEach((element, index) => {
-    if (values[index] !== undefined) element[property] = values[index];
-  });
-}
+const cvFiles = {
+  "pt-BR": "cv-rafael-brown.pdf",
+  en: "cv-rafael-brown-en.pdf",
+  es: "cv-rafael-brown-es.pdf"
+};
 
 function applyLanguage(language) {
-  const content = languageContent[language] || languageContent["pt-BR"];
-  document.documentElement.lang = language;
-  phrases = content.typewriter;
-  pi = 0;
-  ci = 0;
-  deleting = false;
-  setLanguageList(".nav-links a", content.nav);
-  document.querySelector(".hero-badge").innerHTML = `<span></span> ${content.badge}`;
-  document.querySelector(".hero-desc").textContent = content.heroDesc;
-  setLanguageList(".hero-btns a", content.buttons);
-  setLanguageList("#about .section-tag, #skills .section-tag, #projects .section-tag, #education .section-tag, #contact .section-tag", content.sectionTags);
-  setLanguageList("#about .section-title, #skills .section-title, #projects .section-title, #education .section-title, #contact .section-title", content.sectionTitles, "innerHTML");
-  setLanguageList(".about-text > p", content.about);
-  setLanguageList(".stat-card .label", content.stats);
-  document.querySelector("#projects-label").textContent = content.sectionTags[2];
-  document.querySelector("#projects-title").innerHTML = content.sectionTitles[2];
-  document.querySelector(".about-vision h3").textContent = content.visionTitle;
-  setLanguageList(".vision-item p", content.vision);
-  setLanguageList(".skill-cat-title", content.skillTitles);
-  setLanguageList(".timeline-date", content.timelineDates);
-  setLanguageList(".timeline-sub", content.timelineSubs);
-  setLanguageList(".cert-title", content.certTitles);
-  setLanguageList(".cert-org", content.certOrgs);
-  document.querySelectorAll(".badge, .project-tag").forEach(element => {
-    const sourceText = element.dataset.translationKey;
-    element.textContent = content.badgeTranslations[sourceText] || sourceText;
+  const dict = translations[language] || translations["pt-BR"];
+  root.lang = language;
+
+  const cvBtn = document.getElementById("cv-download-btn");
+  if (cvBtn) {
+    cvBtn.setAttribute("href", cvFiles[language] || cvFiles["pt-BR"]);
+  }
+
+  document.querySelectorAll("[data-i18n]").forEach((el) => {
+    const key = el.dataset.i18n;
+    if (dict[key] !== undefined) el.textContent = dict[key];
   });
-  setLanguageList(".project-status", content.projectStatuses);
-  setLanguageList(".project-card h3", content.projectTitles);
-  setLanguageList(".project-card p", content.projectDescriptions);
-  setLanguageList(".project-link", content.projectLinks);
-  setLanguageList(".timeline-title", content.education);
-  document.querySelector(".contact-desc").textContent = content.contactDesc;
-  setLanguageList(".contact-card .c-label", content.contactLabels);
-  document.querySelector("footer p").textContent = content.footer;
-  document.querySelectorAll(".language-btn").forEach(button => {
-    button.classList.toggle("active", button.dataset.language === language);
+
+  document.querySelectorAll("[data-i18n-html]").forEach((el) => {
+    const key = el.dataset.i18nHtml;
+    if (dict[key] !== undefined) el.innerHTML = dict[key];
   });
+
+  document.querySelectorAll(".language-btn").forEach((btn) => {
+    btn.classList.toggle("active", btn.dataset.language === language);
+  });
+
+  phrases = dict.typewriter || phrases;
+  phraseIndex = 0;
+  charIndex = 0;
+  isDeleting = false;
+  if (typeTimer) clearTimeout(typeTimer);
+  runTypewriter();
+
   localStorage.setItem("portfolio-language", language);
 }
 
-document.querySelectorAll(".language-btn").forEach(button => {
-  button.addEventListener("click", () => applyLanguage(button.dataset.language));
-});
-
-document.querySelectorAll(".badge, .project-tag").forEach(element => {
-  element.dataset.translationKey = element.textContent;
+document.querySelectorAll(".language-btn").forEach((btn) => {
+  btn.addEventListener("click", () => applyLanguage(btn.dataset.language));
 });
 
 applyLanguage(localStorage.getItem("portfolio-language") || "pt-BR");
