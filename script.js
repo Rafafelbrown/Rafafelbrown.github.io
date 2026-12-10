@@ -224,9 +224,9 @@ const translations = {
     "p.pln.title": "Sistema RAG Multi-Agente, Busca Vetorial & NLP",
     "p.pln.desc": "Aplicação de <strong>RAG e Chat Multi-Agente</strong> com armazenamento em <strong>MinIO</strong>, busca vetorial densa e auditoria de citações no <strong>Qdrant</strong> (UMAP), orquestração <strong>n8n</strong> com memória em <strong>PostgreSQL</strong>, <strong>LangChain</strong>, OpenAI/Gemini e NER em português (<strong>GLiNER + BERTimbau</strong> e spaCy) via <strong>Docker Compose</strong>.",
 
-    "p.forensic.status": "Segurança & Integridade",
-    "p.forensic.title": "Ferramenta de Perícia Forense para Conversas de WhatsApp",
-    "p.forensic.desc": "Solução criada para apoio à <strong>perícia policial</strong> na auditoria de conversas de WhatsApp, realizando análise estruturada para detectar <strong>mensagens apagadas e alterações de conteúdo</strong>, com foco em integridade e rastreabilidade da informação.",
+    "p.forensic.status": "Perícia DFIR & Integridade",
+    "p.forensic.title": "WhatsApp Forensic SQLite & Media Workstation",
+    "p.forensic.desc": "Estação de <strong>perícia digital (DFIR) e ciência de dados forense</strong> multiplataforma (<strong>iOS &amp; Android</strong>) em <strong>Python, FastAPI e SQLite Read-Only</strong>. Detecta <strong>mensagens apagadas e alterações</strong> em 5 camadas (<strong>SHA-256/MD5</strong>, cabeçalho binário, <code>Z_PRIMARYKEY</code>), analisa anomalias por <strong>Z-Score</strong>, valida CPF/CNPJ/PIX e gera <strong>Laudo Pericial</strong>.",
 
     "p.docx.title": "Automação Documental — DOCX Filler & Formulários Dinâmicos",
     "p.docx.desc": "Motor de automação que converte arquivos Word (<code>.docx</code>) em formulários estruturados para preenchimento dinâmico em memória, <strong>preservando 100% da formatação original</strong>. API RESTful em <strong>FastAPI</strong> e <strong>Pydantic</strong> (validação estrita <code>HTTP 422</code>), Swagger e Docker.",
@@ -392,9 +392,9 @@ const translations = {
     "p.pln.title": "Multi-Agent RAG System, Vector Search & NLP",
     "p.pln.desc": "<strong>RAG and Multi-Agent Chat</strong> application featuring <strong>MinIO</strong> storage, dense vector search and citation auditing in <strong>Qdrant</strong> (UMAP), <strong>n8n</strong> orchestration with <strong>PostgreSQL</strong> session memory, <strong>LangChain</strong>, OpenAI/Gemini, and Portuguese NER (<strong>GLiNER + BERTimbau</strong> &amp; spaCy) via <strong>Docker Compose</strong>.",
 
-    "p.forensic.status": "Security & Integrity",
-    "p.forensic.title": "WhatsApp Forensic Auditing Tool",
-    "p.forensic.desc": "Forensic solution built to support <strong>law enforcement investigations</strong> in auditing WhatsApp conversations, performing structured analysis to detect <strong>deleted messages and content alterations</strong> with a focus on data integrity and traceability.",
+    "p.forensic.status": "DFIR & Data Integrity",
+    "p.forensic.title": "WhatsApp Forensic SQLite & Media Workstation",
+    "p.forensic.desc": "Cross-platform (<strong>iOS &amp; Android</strong>) <strong>digital forensics (DFIR) &amp; forensic data science</strong> workstation built with <strong>Python, FastAPI, and Read-Only SQLite</strong>. Detects <strong>deleted messages and tampering</strong> across 5 layers (<strong>SHA-256/MD5</strong>, binary headers, <code>Z_PRIMARYKEY</code>), runs <strong>Z-Score</strong> anomaly detection, validates CPF/CNPJ/PIX, and exports <strong>Forensic Reports</strong>.",
 
     "p.docx.title": "Document Automation — DOCX Filler & Dynamic Forms",
     "p.docx.desc": "Automation engine that converts Word files (<code>.docx</code>) into structured forms for dynamic in-memory filling while <strong>preserving 100% of original formatting</strong>. RESTful API built with <strong>FastAPI</strong> and <strong>Pydantic</strong> (strict <code>HTTP 422</code> validation), Swagger, and Docker.",
@@ -560,9 +560,9 @@ const translations = {
     "p.pln.title": "Sistema RAG Multi-Agente, Búsqueda Vectorial y NLP",
     "p.pln.desc": "Aplicación de <strong>RAG y Chat Multi-Agente</strong> con almacenamiento en <strong>MinIO</strong>, búsqueda vectorial densa y auditoría de citas en <strong>Qdrant</strong> (UMAP), orquestación <strong>n8n</strong> con memoria en <strong>PostgreSQL</strong>, <strong>LangChain</strong>, OpenAI/Gemini y NER en portugués (<strong>GLiNER + BERTimbau</strong> y spaCy) en <strong>Docker Compose</strong>.",
 
-    "p.forensic.status": "Seguridad e Integridad",
-    "p.forensic.title": "Herramienta de Pericia Forense para Conversaciones de WhatsApp",
-    "p.forensic.desc": "Solución creada para apoyar la <strong>pericia policial</strong> en la auditoría de conversaciones de WhatsApp, realizando análisis estructurado para detectar <strong>mensajes eliminados y alteraciones de contenido</strong>, con foco en integridad y trazabilidad de la información.",
+    "p.forensic.status": "Pericia DFIR e Integridad",
+    "p.forensic.title": "WhatsApp Forensic SQLite & Media Workstation",
+    "p.forensic.desc": "Estación multiplataforma (<strong>iOS y Android</strong>) de <strong>pericia digital (DFIR) y ciencia de datos forense</strong> en <strong>Python, FastAPI y SQLite Read-Only</strong>. Detecta <strong>mensajes eliminados y alteraciones</strong> en 5 capas (<strong>SHA-256/MD5</strong>, encabezado binario, <code>Z_PRIMARYKEY</code>), analiza anomalías con <strong>Z-Score</strong>, valida CPF/CNPJ/PIX y genera <strong>Informes Periciales</strong>.",
 
     "p.docx.title": "Automatización Documental — DOCX Filler y Formularios Dinámicos",
     "p.docx.desc": "Motor de automatización que convierte archivos Word (<code>.docx</code>) en formularios estructurados para rellenado dinámico en memoria, <strong>preservando el 100% del formato original</strong>. API RESTful en <strong>FastAPI</strong> y <strong>Pydantic</strong> (validación estricta <code>HTTP 422</code>), Swagger y Docker.",
