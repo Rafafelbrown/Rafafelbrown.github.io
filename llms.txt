@@ -1,6 +1,6 @@
 # Rafael Mascarenhas Brown de Andrade — Portfolio
 
-> Data Science & Machine Learning BSc senior at UniCEUB (expected Dec 2026) and Data Science & Analytics Intern at the Parliamentary Ombudsman of the Brazilian Chamber of Deputies (Jun 2026 – Dec 2026). Available for Junior Data Analyst, Junior BI Analyst, and Junior Data Scientist roles starting January 2027.
+> Data Science & Machine Learning BSc senior at UniCEUB (expected Dec 2026) and Data Science & Analytics Intern at the Parliamentary Ombudsman of the Brazilian Chamber of Deputies (Jun 2026 – Dec 2026). Available for Junior Data Analyst, Junior BI Analyst, Decision Support, and Junior Data Scientist roles starting January 2027.
 
 - Website: https://rafafelbrown.github.io
 - Location: Brasília, DF, Brazil
@@ -17,34 +17,35 @@
 ## Current Experience
 
 - **Data Science & Analytics Intern — Brazilian Chamber of Deputies (Parliamentary Ombudsman)** (Jun 2026 – Dec 2026, ongoing, Brasília, DF)
-  - Structuring, cleaning, and monitoring corporate data flows and requests.
-  - Writing and maintaining SQL queries and Python scripts for analytical and operational automation.
-  - Building dynamic Power BI dashboards and executive reports for management KPI tracking.
-  - Applying information security, compliance, data governance, and visualization usability best practices.
+  - **BI & Internal Control:** Designed an executive Power BI dashboard (integrating cleaned CSV and Excel sources) to monitor team performance, map workload distribution across civil servants, and measure demand volume and categories.
+  - **Strategic Impact & Culture:** Structured the impact evaluation of the "Public Servant Month" / "Nosso Mês" campaign by cross-referencing participation, compliments, and administrative suggestions (via Forms) to measure engagement and organizational culture impact.
+  - **Automation & Governance:** Develops SQL queries and Python scripts to automate analytical workflows, applying information security standards, compliance, and visualization best practices to support leadership decision-making.
 
 ## Featured Projects
 
-- [MotoAR — Air Quality & Weather Monitoring Platform (DF)](https://github.com/Rafafelbrown/MotoAR): **UniCEUB Innovation Highlight Award (Jul 2026)**. Medallion Architecture pipeline (Bronze, Silver, Gold in Parquet) integrating real INMET (8,280 records) and IQAir (36,301 readings) data with 16 data quality checks, XGBoost model (0–100 Score and PPE recommendations for riders), MLflow tracking, 76 automated Pytest tests, React 19 + Streamlit dashboards, and Kubernetes manifests.
-- [Multi-Agent RAG System, Dense Vector Search & NLP](https://github.com/Rafafelbrown/pln): RAG and Multi-Agent Chat application with dense vector search and citation auditing in Qdrant (UMAP), n8n workflow orchestration with PostgreSQL session memory, LangChain, OpenAI/Gemini, and Portuguese NER (GLiNER + BERTimbau, spaCy) via Docker Compose.
+- [MotoAR — Weather & Air Quality Monitoring Platform (DF)](https://github.com/Rafafelbrown/MotoAR): **UniCEUB Innovation Highlight Award (Jul 2026)**. Medallion Architecture pipeline (Bronze, Silver, Gold in Parquet) integrating real INMET (8,280 records) and IQAir (36,301 readings) data with 16 data quality checks, XGBoost model (0–100 Score and PPE recommendations for riders), MLflow tracking, 76 automated Pytest tests, React 19 + Streamlit dashboards, and Kubernetes manifests.
+- [Multi-Agent RAG System, Dense Vector Search & NLP](https://github.com/Rafafelbrown/pln): RAG and Multi-Agent Chat application featuring MinIO storage, dense vector search and citation auditing in Qdrant (UMAP), n8n workflow orchestration with PostgreSQL session memory, LangChain, OpenAI/Gemini, and Portuguese NER (GLiNER + BERTimbau, spaCy) via Docker Compose.
+- **WhatsApp Forensic Auditing Tool** (*Security & Integrity*): Forensic solution built to support law enforcement investigations in auditing WhatsApp conversations, performing structured analysis to detect deleted messages and content alterations with a focus on data integrity and traceability.
+- [Document Automation — DOCX Filler & Dynamic Forms](https://github.com/Rafafelbrown/Preenchimento-de-DOCX-API): Automation engine converting Word `.docx` files into structured forms for dynamic in-memory filling while preserving 100% of original formatting. RESTful API in FastAPI + Pydantic (strict HTTP 422 validation), Swagger, and Docker.
 - [Energy Sector Analysis — Executive Dashboard (55k+ records)](https://github.com/Rafafelbrown/energy-sector-dashboard): Python/Pandas ETL pipeline with category imputation and IQR outlier treatment on 55,000+ records, Streamlit/Plotly interactive dashboard, and structured output ready for Power BI.
-- [DOCX Filler API](https://github.com/Rafafelbrown/Preenchimento-de-DOCX-API): Production FastAPI + Pydantic + Docker REST API that extracts and fills `{field}` placeholders in Word `.docx` files in memory while preserving 100% of original formatting, with strict HTTP 422 validation and Swagger docs.
-- [D&D 5e Character Sheet API](https://github.com/Rafafelbrown/D-D-5e-Character-Sheet-API): FastAPI REST service converting structured JSON payloads into filled official PDF sheets.
 - [NoSQL & MLOps Labs in Docker](https://github.com/Rafafelbrown/ceub-nosql): Containerized Docker Compose labs covering MongoDB, Redis, Cassandra, Neo4j, MinIO, Flask APIs, and MLOps model serving.
 - [Data Science & Machine Learning Studies](https://github.com/Rafafelbrown/Ci-ncia-de-Dados-e-Machine-Learning): End-to-end classification and regression models (87% test accuracy, F1-score, ROC-AUC) with Scikit-Learn and TensorFlow.
 
 ## Technical Stack
 
 - **Languages & Formats:** Python, SQL, R, NoSQL, Bash, Parquet (PyArrow)
-- **BI & Visualization:** Power BI (DAX, Power Query), Streamlit, Plotly, Seaborn, Matplotlib, React
+- **BI & Visualization:** Power BI (DAX, Power Query), Excel, Streamlit, Plotly, Seaborn, Matplotlib, React
 - **ML, GenAI & NLP:** Pandas, NumPy, Scikit-Learn, XGBoost, TensorFlow, PyTorch, Keras, RAG, LangChain, Qdrant, n8n, OpenAI API, Gemini API, BERTimbau, GLiNER, spaCy, TF-IDF
 - **Engineering, DBs & MLOps:** FastAPI, Pydantic, Docker, Docker Compose, Kubernetes, MLflow, Pytest, Flask, PostgreSQL, SQLite, MongoDB, Redis, Cassandra, Neo4j, MinIO, MySQL, Oracle, Git, CI/CD
-- **Languages:** Portuguese (Native), English (Intermediate — technical reading and specialized documentation)
+- **Languages:** Portuguese (Native), English (Advanced)
 
 ## Education, Awards & Certifications
 
 - **B.Sc. in Data Science and Machine Learning** — UniCEUB, Brasília, DF (Expected Dec 2026)
-- **UniCEUB Intermediate Certifications (1,950h):** Data Science Basics (750h), Development (300h), Analysis (900h)
+- **UniCEUB Intermediate Certifications (1,950h):** Data Science Basics (750h, 2024), Development (300h, Dec 2025), Analysis (900h, Jul 2026)
 - **Innovation Highlight Award (MotoAR)** — UniCEUB (Jul 2026)
 - **Data Visualization (15h)** — Brazilian Chamber of Deputies / CEFOR (2026)
 - **Information Security & Orientation (11h)** — Brazilian Chamber of Deputies / CEFOR (2026)
-- **Machine Learning, Power BI & Python Tracks** — Alura & ENAP (2024–2025)
+- **Machine Learning Classification & Power BI Desktop** — Alura (Jul–Oct 2025)
+- **Python Track (Pandas, NumPy · 6+ courses)** — Alura (2024)
+- **Intermediate & Intro to Excel** — ENAP (2024–2025)

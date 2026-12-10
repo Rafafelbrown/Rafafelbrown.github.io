@@ -27,8 +27,8 @@
     "image": "https://rafafelbrown.github.io/foto.jpg",
     "email": "mailto:rafamasca98@gmail.com",
     "telephone": "+55-61-99616-1617",
-    "jobTitle": "Analista de Dados Júnior / Analista de BI Júnior / Cientista de Dados Júnior",
-    "description": "Graduando em Ciência de Dados e Machine Learning pelo UniCEUB (2026) e Estagiário de Ciência e Análise de Dados na Ouvidoria Parlamentar da Câmara dos Deputados (Jun/2026–Dez/2026). Experiência em Power BI, Python, SQL, Machine Learning, RAG e NLP. Disponível para atuação Júnior a partir de janeiro de 2027.",
+    "jobTitle": "Analista de Dados Júnior / Analista de BI Júnior / Suporte à Decisão / Cientista de Dados Júnior",
+    "description": "Graduando em Ciência de Dados e Machine Learning pelo UniCEUB (2026) e Estagiário de Ciência e Análise de Dados na Ouvidoria Parlamentar da Câmara dos Deputados (Jun/2026–Dez/2026). Experiência em Power BI, Python, SQL, Machine Learning, RAG, NLP e auditoria forense de dados. Disponível para atuação Júnior a partir de janeiro de 2027.",
     "address": {
       "@type": "PostalAddress",
       "addressLocality": "Brasília",
@@ -53,6 +53,7 @@
       "Power BI",
       "DAX",
       "Power Query",
+      "Excel",
       "Python",
       "SQL",
       "Pandas",
@@ -78,7 +79,8 @@
       "PostgreSQL",
       "SQLite",
       "NoSQL",
-      "Data Governance"
+      "Data Governance",
+      "Auditoria e Perícia Forense de Dados"
     ],
     "sameAs": [
       "https://www.linkedin.com/in/rafael-brown",
@@ -282,10 +284,9 @@
         </div>
 
         <ul class="exp-bullets">
-          <li data-i18n="exp.b1">Estruturação, limpeza e monitoramento de fluxos e demandas de dados corporativos no âmbito da Ouvidoria Parlamentar do Poder Legislativo.</li>
-          <li data-i18n="exp.b2">Construção e manutenção de consultas SQL e scripts em Python para automação de processos analíticos e operacionais.</li>
-          <li data-i18n="exp.b3">Desenvolvimento de painéis dinâmicos e relatórios executivos no Power BI, agilizando o acompanhamento de indicadores e manifestações por gestores.</li>
-          <li data-i18n="exp.b4">Aplicação de normas de segurança da informação, conformidade, governança e boas práticas de visualização e usabilidade de dados.</li>
+          <li data-i18n-html="exp.b1"><strong>BI e Controle Interno:</strong> Desenhei dashboard executivo no <strong>Power BI</strong> (integrando bases tratadas em CSV e Excel) para monitorar o rendimento da equipe, mapear sobrecarga entre servidores e dimensionar volume e natureza das demandas.</li>
+          <li data-i18n-html="exp.b2"><strong>Impacto Estratégico e Cultura:</strong> Estruturei a avaliação da campanha <em>"Mês do Servidor" / "Nosso Mês"</em> cruzando adesão, elogios e sugestões administrativas (via Forms) para mensurar o impacto no engajamento e na cultura dos servidores da Câmara dos Deputados.</li>
+          <li data-i18n-html="exp.b3"><strong>Automação e Governança:</strong> Desenvolvo consultas <strong>SQL</strong> e scripts em <strong>Python</strong> para automatizar rotinas analíticas, aplicando normas de segurança da informação, conformidade e boas práticas de visualização para tomada de decisão.</li>
         </ul>
 
         <div class="exp-tags">
@@ -294,6 +295,7 @@
           <span class="pill pill-accent">Python</span>
           <span class="pill">DAX</span>
           <span class="pill">Power Query</span>
+          <span class="pill">Excel</span>
           <span class="pill" data-i18n="exp.tagGov">Governança de Dados</span>
           <span class="pill" data-i18n="exp.tagSec">Segurança da Informação</span>
         </div>
@@ -362,7 +364,7 @@
               <div class="vision-icon">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg>
               </div>
-              <p data-i18n-html="vision.v4"><strong>Idiomas:</strong> Inglês intermediário — leitura fluente de documentação técnica, artigos e ferramentas especializadas.</p>
+              <p data-i18n-html="vision.v4"><strong>Idiomas:</strong> Português (Nativo) e <strong>Inglês (Avançado)</strong> — atuação confortável com documentação, artigos e times internacionais.</p>
             </div>
           </div>
         </div>
@@ -408,6 +410,7 @@
             <span class="pill pill-accent">Power BI</span>
             <span class="pill pill-accent">DAX</span>
             <span class="pill pill-accent">Power Query</span>
+            <span class="pill">Excel</span>
             <span class="pill">Streamlit</span>
             <span class="pill">Plotly</span>
             <span class="pill">Seaborn</span>
@@ -583,7 +586,7 @@
           </div>
         </article>
 
-        <!-- Project 2: Multi-Agent RAG & NLP (NEW from GitHub) -->
+        <!-- Project 2: Multi-Agent RAG & NLP -->
         <article class="project-card fade-in" data-category="ml eng">
           <div class="project-top">
             <div class="project-icon">
@@ -593,18 +596,18 @@
           </div>
           <h3 data-i18n="p.pln.title">Sistema RAG Multi-Agente, Busca Vetorial &amp; NLP</h3>
           <p data-i18n-html="p.pln.desc">
-            Aplicação web de <strong>RAG e Chat Multi-Agente</strong> com busca vetorial densa e auditoria de citações no
+            Aplicação de <strong>RAG e Chat Multi-Agente</strong> com armazenamento em <strong>MinIO</strong>, busca vetorial densa e auditoria de citações no
             <strong>Qdrant</strong> (UMAP), orquestração <strong>n8n</strong> com memória em <strong>PostgreSQL</strong>,
-            <strong>LangChain</strong>, OpenAI/Gemini e NER em português (<strong>GLiNER + BERTimbau</strong> e spaCy) em <strong>Docker Compose</strong>.
+            <strong>LangChain</strong>, OpenAI/Gemini e NER em português (<strong>GLiNER + BERTimbau</strong> e spaCy) via <strong>Docker Compose</strong>.
           </p>
           <div class="pill-group">
             <span class="pill pill-accent">RAG</span>
             <span class="pill">Qdrant</span>
+            <span class="pill">MinIO</span>
             <span class="pill">LangChain</span>
             <span class="pill">n8n</span>
             <span class="pill">BERTimbau</span>
             <span class="pill">GLiNER</span>
-            <span class="pill">Docker</span>
           </div>
           <a href="https://github.com/Rafafelbrown/pln" class="project-link" target="_blank" rel="noopener">
             <span data-i18n="projects.viewGithub">Ver repositório no GitHub</span>
@@ -612,7 +615,34 @@
           </a>
         </article>
 
-        <!-- Project 3: Preenchimento de DOCX API (NEW from GitHub) -->
+        <!-- Project 3: WhatsApp Forensic Auditing Tool (NEW from CV) -->
+        <article class="project-card fade-in" data-category="data-bi eng">
+          <div class="project-top">
+            <div class="project-icon">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+            </div>
+            <span class="project-status status-award" data-i18n="p.forensic.status">Segurança &amp; Integridade</span>
+          </div>
+          <h3 data-i18n="p.forensic.title">Ferramenta de Perícia Forense para Conversas de WhatsApp</h3>
+          <p data-i18n-html="p.forensic.desc">
+            Solução criada para apoio à <strong>perícia policial</strong> na auditoria de conversas de WhatsApp, realizando
+            análise estruturada para detectar <strong>mensagens apagadas e alterações de conteúdo</strong>, com foco em
+            integridade e rastreabilidade da informação.
+          </p>
+          <div class="pill-group">
+            <span class="pill pill-accent">Python</span>
+            <span class="pill">SQLite</span>
+            <span class="pill" data-i18n="tag.forensic">Auditoria Forense</span>
+            <span class="pill" data-i18n="tag.integrity">Integridade</span>
+            <span class="pill" data-i18n="tag.traceability">Rastreabilidade</span>
+          </div>
+          <a href="#contact" class="project-link">
+            <span data-i18n="projects.uponRequest">Detalhes sob consulta</span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+        </article>
+
+        <!-- Project 4: Automação Documental — DOCX Filler -->
         <article class="project-card fade-in" data-category="eng">
           <div class="project-top">
             <div class="project-icon">
@@ -620,11 +650,11 @@
             </div>
             <span class="project-status status-done" data-i18n="status.done">Concluído</span>
           </div>
-          <h3 data-i18n="p.docx.title">Preenchimento de DOCX API (FastAPI + Docker)</h3>
+          <h3 data-i18n="p.docx.title">Automação Documental — DOCX Filler &amp; Formulários Dinâmicos</h3>
           <p data-i18n-html="p.docx.desc">
-            API REST de produção em <strong>FastAPI</strong> e <strong>Pydantic</strong> que extrai placeholders
-            <code>{campo}</code> de documentos Word (parágrafos, tabelas aninhadas, cabeçalhos e rodapés) e preenche via
-            JSON em memória <strong>preservando 100% da formatação original</strong>, com modo <code>strict</code> (HTTP 422) e Swagger.
+            Motor de automação que converte arquivos Word (<code>.docx</code>) em formulários estruturados para
+            preenchimento dinâmico em memória, <strong>preservando 100% da formatação original</strong>. API RESTful em
+            <strong>FastAPI</strong> e <strong>Pydantic</strong> (validação estrita <code>HTTP 422</code>), Swagger e Docker.
           </p>
           <div class="pill-group">
             <span class="pill pill-accent">FastAPI</span>
@@ -717,33 +747,6 @@
             <span class="pill">MLOps</span>
           </div>
           <a href="https://github.com/Rafafelbrown/ceub-nosql" class="project-link" target="_blank" rel="noopener">
-            <span data-i18n="projects.viewGithub">Ver repositório no GitHub</span>
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
-          </a>
-        </article>
-
-        <!-- Project 7: FastAPI D&D Sheet API -->
-        <article class="project-card fade-in" data-category="eng">
-          <div class="project-top">
-            <div class="project-icon">
-              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
-            </div>
-            <span class="project-status status-done" data-i18n="status.done">Concluído</span>
-          </div>
-          <h3 data-i18n="p.api.title">API de Geração de Fichas D&amp;D 5e (FastAPI)</h3>
-          <p data-i18n-html="p.api.desc">
-            API RESTful desenvolvida em <strong>FastAPI</strong> com schemas de validação estruturada em
-            <strong>JSON</strong> para preenchimento automatizado de fichas oficiais em PDF e automação de
-            processamento documental.
-          </p>
-          <div class="pill-group">
-            <span class="pill">Python</span>
-            <span class="pill">FastAPI</span>
-            <span class="pill">REST API</span>
-            <span class="pill">JSON</span>
-            <span class="pill">PDF</span>
-          </div>
-          <a href="https://github.com/Rafafelbrown/D-D-5e-Character-Sheet-API" class="project-link" target="_blank" rel="noopener">
             <span data-i18n="projects.viewGithub">Ver repositório no GitHub</span>
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
           </a>

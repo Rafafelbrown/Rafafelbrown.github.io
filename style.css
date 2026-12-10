@@ -773,17 +773,27 @@ section.section-alt {
 .exp-bullets {
   list-style: none;
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 1rem 2rem;
+  grid-template-columns: 1fr;
+  gap: 0.9rem;
   margin-bottom: 1.5rem;
 }
 
 .exp-bullets li {
   position: relative;
   padding-left: 1.35rem;
-  font-size: 0.92rem;
+  font-size: 0.93rem;
   color: var(--text-secondary);
   line-height: 1.65;
+}
+
+.exp-bullets li strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.exp-bullets li em {
+  color: var(--text);
+  padding-right: 0.18em;
 }
 
 .exp-bullets li::before {

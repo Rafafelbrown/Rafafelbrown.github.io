@@ -18,11 +18,11 @@ if (themeToggle) {
 
 /* ===== TYPEWRITER ===== */
 let phrases = [
-  "Analista de Dados Júnior",
-  "Analista de BI Júnior",
+  "Analista de Dados & BI Júnior",
+  "Suporte à Decisão · Power BI",
   "Cientista de Dados Júnior",
-  "Python · SQL · Power BI · ML",
-  "RAG · NLP · Agentes de IA"
+  "Python · SQL · XGBoost · ML",
+  "RAG · NLP · Auditoria de Dados"
 ];
 let phraseIndex = 0;
 let charIndex = 0;
@@ -127,11 +127,11 @@ filterButtons.forEach((btn) => {
 const translations = {
   "pt-BR": {
     typewriter: [
-      "Analista de Dados Júnior",
-      "Analista de BI Júnior",
+      "Analista de Dados & BI Júnior",
+      "Suporte à Decisão · Power BI",
       "Cientista de Dados Júnior",
-      "Python · SQL · Power BI · ML",
-      "RAG · NLP · Agentes de IA"
+      "Python · SQL · XGBoost · ML",
+      "RAG · NLP · Auditoria de Dados"
     ],
     "nav.experience": "Experiência",
     "nav.about": "Sobre",
@@ -165,10 +165,9 @@ const translations = {
     "exp.role": "Estagiário de Ciência e Análise de Dados",
     "exp.org": "Câmara dos Deputados — Ouvidoria Parlamentar · Brasília, DF",
     "exp.period": "Jun/2026 – Dez/2026 · Em andamento",
-    "exp.b1": "Estruturação, limpeza e monitoramento de fluxos e demandas de dados corporativos no âmbito da Ouvidoria Parlamentar do Poder Legislativo.",
-    "exp.b2": "Construção e manutenção de consultas SQL e scripts em Python para automação de processos analíticos e operacionais.",
-    "exp.b3": "Desenvolvimento de painéis dinâmicos e relatórios executivos no Power BI, agilizando o acompanhamento de indicadores e manifestações por gestores.",
-    "exp.b4": "Aplicação de normas de segurança da informação, conformidade, governança e boas práticas de visualização e usabilidade de dados.",
+    "exp.b1": "<strong>BI e Controle Interno:</strong> Desenhei dashboard executivo no <strong>Power BI</strong> (integrando bases tratadas em CSV e Excel) para monitorar o rendimento da equipe, mapear sobrecarga entre servidores e dimensionar volume e natureza das demandas.",
+    "exp.b2": "<strong>Impacto Estratégico e Cultura:</strong> Estruturei a avaliação da campanha <em>\"Mês do Servidor\" / \"Nosso Mês\"</em> cruzando adesão, elogios e sugestões administrativas (via Forms) para mensurar o impacto no engajamento e na cultura dos servidores da Câmara dos Deputados.",
+    "exp.b3": "<strong>Automação e Governança:</strong> Desenvolvo consultas <strong>SQL</strong> e scripts em <strong>Python</strong> para automatizar rotinas analíticas, aplicando normas de segurança da informação, conformidade e boas práticas de visualização para tomada de decisão.",
     "exp.tagGov": "Governança de Dados",
     "exp.tagSec": "Segurança da Informação",
 
@@ -183,7 +182,7 @@ const translations = {
     "vision.v1": "<strong>Curto prazo:</strong> Encerrar o ciclo na Câmara dos Deputados em dez/2026 e iniciar em janeiro como Analista de Dados, BI ou Cientista de Dados Júnior.",
     "vision.v2": "<strong>Médio prazo:</strong> Aprofundar em Engenharia de Dados, MLOps e Sistemas de IA Generativa (RAG &amp; Agentes), entregando pipelines confiáveis em produção.",
     "vision.v3": "<strong>Longo prazo:</strong> Liderar iniciativas de Dados e IA em organizações orientadas a evidências ou criar produtos analíticos próprios.",
-    "vision.v4": "<strong>Idiomas:</strong> Inglês intermediário — leitura fluente de documentação técnica, artigos e ferramentas especializadas.",
+    "vision.v4": "<strong>Idiomas:</strong> Português (Nativo) e <strong>Inglês (Avançado)</strong> — atuação confortável com documentação, artigos e times internacionais.",
 
     "skills.eyebrow": "Competências técnicas",
     "skills.title": "Stack &amp; <span class=\"gradient-text\">Ferramentas</span>",
@@ -196,10 +195,14 @@ const translations = {
 
     "tag.predictive": "Modelagem Preditiva",
     "tag.medallion": "Arquitetura Medalhão",
+    "tag.forensic": "Auditoria Forense",
+    "tag.integrity": "Integridade",
+    "tag.traceability": "Rastreabilidade",
 
     "projects.eyebrow": "Portfólio técnico",
     "projects.title": "Projetos em <span class=\"gradient-text\">Destaque</span>",
     "projects.viewGithub": "Ver repositório no GitHub",
+    "projects.uponRequest": "Detalhes sob consulta",
 
     "filter.all": "Todos",
     "filter.bi": "Dados & BI",
@@ -219,10 +222,14 @@ const translations = {
     "p.motoar.awardDate": "Premiado · Jul/2026",
 
     "p.pln.title": "Sistema RAG Multi-Agente, Busca Vetorial & NLP",
-    "p.pln.desc": "Aplicação web de <strong>RAG e Chat Multi-Agente</strong> com busca vetorial densa e auditoria de citações no <strong>Qdrant</strong> (UMAP), orquestração <strong>n8n</strong> com memória em <strong>PostgreSQL</strong>, <strong>LangChain</strong>, OpenAI/Gemini e NER em português (<strong>GLiNER + BERTimbau</strong> e spaCy) em <strong>Docker Compose</strong>.",
+    "p.pln.desc": "Aplicação de <strong>RAG e Chat Multi-Agente</strong> com armazenamento em <strong>MinIO</strong>, busca vetorial densa e auditoria de citações no <strong>Qdrant</strong> (UMAP), orquestração <strong>n8n</strong> com memória em <strong>PostgreSQL</strong>, <strong>LangChain</strong>, OpenAI/Gemini e NER em português (<strong>GLiNER + BERTimbau</strong> e spaCy) via <strong>Docker Compose</strong>.",
 
-    "p.docx.title": "Preenchimento de DOCX API (FastAPI + Docker)",
-    "p.docx.desc": "API REST de produção em <strong>FastAPI</strong> e <strong>Pydantic</strong> que extrai placeholders <code>{campo}</code> de documentos Word (parágrafos, tabelas aninhadas, cabeçalhos e rodapés) e preenche via JSON em memória <strong>preservando 100% da formatação original</strong>, com modo <code>strict</code> (HTTP 422) e Swagger.",
+    "p.forensic.status": "Segurança & Integridade",
+    "p.forensic.title": "Ferramenta de Perícia Forense para Conversas de WhatsApp",
+    "p.forensic.desc": "Solução criada para apoio à <strong>perícia policial</strong> na auditoria de conversas de WhatsApp, realizando análise estruturada para detectar <strong>mensagens apagadas e alterações de conteúdo</strong>, com foco em integridade e rastreabilidade da informação.",
+
+    "p.docx.title": "Automação Documental — DOCX Filler & Formulários Dinâmicos",
+    "p.docx.desc": "Motor de automação que converte arquivos Word (<code>.docx</code>) em formulários estruturados para preenchimento dinâmico em memória, <strong>preservando 100% da formatação original</strong>. API RESTful em <strong>FastAPI</strong> e <strong>Pydantic</strong> (validação estrita <code>HTTP 422</code>), Swagger e Docker.",
 
     "p.energy.title": "Análise do Setor Energético — Dashboard (+55k)",
     "p.energy.desc": "Pipeline ETL em <strong>Python/Pandas</strong> com imputação por categoria e tratamento de outliers via <strong>IQR</strong> em base de <strong>+55.000 registros</strong>. Dashboard interativo em <strong>Streamlit/Plotly</strong> e saída estruturada pronta para <strong>Power BI</strong>.",
@@ -232,9 +239,6 @@ const translations = {
 
     "p.nosql.title": "Laboratórios NoSQL & MLOps em Docker",
     "p.nosql.desc": "Arquiteturas containerizadas com <strong>Docker Compose</strong> integrando bancos <strong>MongoDB, Redis, Cassandra e Neo4j</strong>, armazenamento de objetos em <strong>MinIO</strong>, APIs Flask e fluxo de <strong>MLOps</strong> para serving e controle de ciclo de vida de modelos de ML.",
-
-    "p.api.title": "API de Geração de Fichas D&D 5e (FastAPI)",
-    "p.api.desc": "API RESTful desenvolvida em <strong>FastAPI</strong> com schemas de validação estruturada em <strong>JSON</strong> para preenchimento automatizado de fichas oficiais em PDF e automação de processamento documental.",
 
     "edu.eyebrow": "Base acadêmica & conquistas",
     "edu.title": "Formação &amp; <span class=\"gradient-text\">Certificações</span>",
@@ -291,11 +295,11 @@ const translations = {
 
   en: {
     typewriter: [
-      "Junior Data Analyst",
-      "Junior BI Analyst",
+      "Junior Data & BI Analyst",
+      "Decision Support · Power BI",
       "Junior Data Scientist",
-      "Python · SQL · Power BI · ML",
-      "RAG · NLP · AI Agents"
+      "Python · SQL · XGBoost · ML",
+      "RAG · NLP · Data Auditing"
     ],
     "nav.experience": "Experience",
     "nav.about": "About",
@@ -329,10 +333,9 @@ const translations = {
     "exp.role": "Data Science & Analytics Intern",
     "exp.org": "Brazilian Chamber of Deputies — Parliamentary Ombudsman · Brasília, Brazil",
     "exp.period": "Jun/2026 – Dec/2026 · Ongoing",
-    "exp.b1": "Structuring, cleaning, and monitoring corporate data flows and requests within the Parliamentary Ombudsman of Brazil's Legislative Branch.",
-    "exp.b2": "Writing and maintaining SQL queries and Python scripts to automate analytical and operational workflows.",
-    "exp.b3": "Building dynamic Power BI dashboards and executive reports to streamline indicator and citizen-request tracking for leadership.",
-    "exp.b4": "Applying information security standards, compliance, data governance, and visualization usability best practices.",
+    "exp.b1": "<strong>BI &amp; Internal Control:</strong> Designed an executive <strong>Power BI</strong> dashboard (integrating cleaned CSV and Excel sources) to monitor team performance, map workload distribution across civil servants, and measure demand volume and categories.",
+    "exp.b2": "<strong>Strategic Impact &amp; Culture:</strong> Structured the impact evaluation of the <em>\"Public Servant Month\" / \"Nosso Mês\"</em> campaign by cross-referencing participation, compliments, and administrative suggestions (via Forms) to measure engagement and organizational culture impact.",
+    "exp.b3": "<strong>Automation &amp; Governance:</strong> Develop <strong>SQL</strong> queries and <strong>Python</strong> scripts to automate analytical workflows, applying information security standards, compliance, and visualization best practices to support leadership decision-making.",
     "exp.tagGov": "Data Governance",
     "exp.tagSec": "Information Security",
 
@@ -347,7 +350,7 @@ const translations = {
     "vision.v1": "<strong>Short term:</strong> Wrap up my internship at the Brazilian Chamber of Deputies in Dec/2026 and start in January as a Junior Data, BI, or Data Science professional.",
     "vision.v2": "<strong>Medium term:</strong> Deepen my expertise in Data Engineering, MLOps, and Generative AI systems (RAG &amp; Agents), delivering reliable production pipelines.",
     "vision.v3": "<strong>Long term:</strong> Lead Data and AI initiatives in evidence-driven organizations or build analytical products of my own.",
-    "vision.v4": "<strong>Languages:</strong> Intermediate English — comfortable reading technical documentation, papers, and specialized tools.",
+    "vision.v4": "<strong>Languages:</strong> Portuguese (Native) and <strong>English (Advanced)</strong> — comfortable working with technical documentation, papers, and international teams.",
 
     "skills.eyebrow": "Technical capabilities",
     "skills.title": "Stack &amp; <span class=\"gradient-text\">Tools</span>",
@@ -360,10 +363,14 @@ const translations = {
 
     "tag.predictive": "Predictive Modeling",
     "tag.medallion": "Medallion Architecture",
+    "tag.forensic": "Forensic Auditing",
+    "tag.integrity": "Data Integrity",
+    "tag.traceability": "Traceability",
 
     "projects.eyebrow": "Technical portfolio",
     "projects.title": "Featured <span class=\"gradient-text\">Projects</span>",
     "projects.viewGithub": "View repository on GitHub",
+    "projects.uponRequest": "Details upon request",
 
     "filter.all": "All",
     "filter.bi": "Data & BI",
@@ -383,10 +390,14 @@ const translations = {
     "p.motoar.awardDate": "Awarded · Jul/2026",
 
     "p.pln.title": "Multi-Agent RAG System, Vector Search & NLP",
-    "p.pln.desc": "Web app for <strong>RAG and Multi-Agent Chat</strong> with dense vector search and citation auditing in <strong>Qdrant</strong> (UMAP), <strong>n8n</strong> orchestration with <strong>PostgreSQL</strong> session memory, <strong>LangChain</strong>, OpenAI/Gemini, and Portuguese NER (<strong>GLiNER + BERTimbau</strong> &amp; spaCy) orchestrated via <strong>Docker Compose</strong>.",
+    "p.pln.desc": "<strong>RAG and Multi-Agent Chat</strong> application featuring <strong>MinIO</strong> storage, dense vector search and citation auditing in <strong>Qdrant</strong> (UMAP), <strong>n8n</strong> orchestration with <strong>PostgreSQL</strong> session memory, <strong>LangChain</strong>, OpenAI/Gemini, and Portuguese NER (<strong>GLiNER + BERTimbau</strong> &amp; spaCy) via <strong>Docker Compose</strong>.",
 
-    "p.docx.title": "DOCX Filler API (FastAPI + Docker)",
-    "p.docx.desc": "Production REST API in <strong>FastAPI</strong> and <strong>Pydantic</strong> that extracts <code>{field}</code> placeholders from Word documents (paragraphs, nested tables, headers, and footers) and fills them in memory via JSON while <strong>preserving 100% of original formatting</strong>, featuring <code>strict</code> mode (HTTP 422) and Swagger.",
+    "p.forensic.status": "Security & Integrity",
+    "p.forensic.title": "WhatsApp Forensic Auditing Tool",
+    "p.forensic.desc": "Forensic solution built to support <strong>law enforcement investigations</strong> in auditing WhatsApp conversations, performing structured analysis to detect <strong>deleted messages and content alterations</strong> with a focus on data integrity and traceability.",
+
+    "p.docx.title": "Document Automation — DOCX Filler & Dynamic Forms",
+    "p.docx.desc": "Automation engine that converts Word files (<code>.docx</code>) into structured forms for dynamic in-memory filling while <strong>preserving 100% of original formatting</strong>. RESTful API built with <strong>FastAPI</strong> and <strong>Pydantic</strong> (strict <code>HTTP 422</code> validation), Swagger, and Docker.",
 
     "p.energy.title": "Energy Sector Analysis — Dashboard (55k+)",
     "p.energy.desc": "<strong>Python/Pandas</strong> ETL pipeline with category imputation and <strong>IQR</strong> outlier handling on a <strong>55,000+ record</strong> dataset. Interactive <strong>Streamlit/Plotly</strong> dashboard with clean output ready for <strong>Power BI</strong>.",
@@ -396,9 +407,6 @@ const translations = {
 
     "p.nosql.title": "NoSQL & MLOps Labs in Docker",
     "p.nosql.desc": "Containerized <strong>Docker Compose</strong> architectures integrating <strong>MongoDB, Redis, Cassandra, and Neo4j</strong>, <strong>MinIO</strong> object storage, Flask APIs, and an <strong>MLOps</strong> workflow for ML model serving and lifecycle management.",
-
-    "p.api.title": "D&D 5e Character Sheet API (FastAPI)",
-    "p.api.desc": "RESTful API built with <strong>FastAPI</strong> and structured <strong>JSON</strong> validation schemas for automated official PDF sheet generation and document workflow automation.",
 
     "edu.eyebrow": "Academic foundation & achievements",
     "edu.title": "Education &amp; <span class=\"gradient-text\">Certifications</span>",
@@ -455,11 +463,11 @@ const translations = {
 
   es: {
     typewriter: [
-      "Analista de Datos Júnior",
-      "Analista de BI Júnior",
+      "Analista de Datos y BI Júnior",
+      "Soporte a la Decisión · Power BI",
       "Científico de Datos Júnior",
-      "Python · SQL · Power BI · ML",
-      "RAG · NLP · Agentes de IA"
+      "Python · SQL · XGBoost · ML",
+      "RAG · NLP · Auditoría de Datos"
     ],
     "nav.experience": "Experiencia",
     "nav.about": "Sobre mí",
@@ -493,10 +501,9 @@ const translations = {
     "exp.role": "Pasante de Ciencia y Análisis de Datos",
     "exp.org": "Cámara de Diputados — Defensoría Parlamentaria · Brasilia, Brasil",
     "exp.period": "Jun/2026 – Dic/2026 · En curso",
-    "exp.b1": "Estructuración, limpieza y monitoreo de flujos y demandas de datos corporativos en la Defensoría Parlamentaria del Poder Legislativo.",
-    "exp.b2": "Creación y mantenimiento de consultas SQL y scripts en Python para automatizar procesos analíticos y operativos.",
-    "exp.b3": "Desarrollo de paneles dinámicos e informes ejecutivos en Power BI, agilizando el seguimiento de indicadores y solicitudes por gestores.",
-    "exp.b4": "Aplicación de normas de seguridad de la información, cumplimiento, gobernanza y buenas prácticas de visualización y usabilidad de datos.",
+    "exp.b1": "<strong>BI y Control Interno:</strong> Diseñé un dashboard ejecutivo en <strong>Power BI</strong> (integrando bases tratadas en CSV y Excel) para monitorear el rendimiento del equipo, mapear sobrecargas entre servidores y dimensionar el volumen y tipo de demandas.",
+    "exp.b2": "<strong>Impacto Estratégico y Cultura:</strong> Estructuré la evaluación de la campaña <em>\"Mes del Servidor\" / \"Nosso Mês\"</em> cruzando participación, elogios y sugerencias administrativas (vía Forms) para medir el impacto en el compromiso y la cultura organizacional.",
+    "exp.b3": "<strong>Automatización y Gobernanza:</strong> Desarrollo consultas <strong>SQL</strong> y scripts en <strong>Python</strong> para automatizar rutinas analíticas, aplicando normas de seguridad de la información, cumplimiento y buenas prácticas de visualización para la toma de decisiones.",
     "exp.tagGov": "Gobernanza de Datos",
     "exp.tagSec": "Seguridad de la Información",
 
@@ -511,7 +518,7 @@ const translations = {
     "vision.v1": "<strong>Corto plazo:</strong> Concluir el ciclo en la Cámara de Diputados en dic/2026 e iniciar en enero como Analista de Datos, BI o Científico de Datos Júnior.",
     "vision.v2": "<strong>Mediano plazo:</strong> Profundizar en Ingeniería de Datos, MLOps y Sistemas de IA Generativa (RAG y Agentes), entregando pipelines confiables en producción.",
     "vision.v3": "<strong>Largo plazo:</strong> Liderar iniciativas de Datos e IA en organizaciones orientadas a evidencias o crear productos analíticos propios.",
-    "vision.v4": "<strong>Idiomas:</strong> Inglés intermedio — lectura fluida de documentación técnica, artículos y herramientas especializadas.",
+    "vision.v4": "<strong>Idiomas:</strong> Portugués (Nativo) e <strong>Inglés (Avanzado)</strong> — trabajo fluido con documentación técnica, artículos y equipos internacionales.",
 
     "skills.eyebrow": "Competencias técnicas",
     "skills.title": "Stack y <span class=\"gradient-text\">Herramientas</span>",
@@ -524,10 +531,14 @@ const translations = {
 
     "tag.predictive": "Modelado Predictivo",
     "tag.medallion": "Arquitectura Medallón",
+    "tag.forensic": "Auditoría Forense",
+    "tag.integrity": "Integridad",
+    "tag.traceability": "Trazabilidad",
 
     "projects.eyebrow": "Portafolio técnico",
     "projects.title": "Proyectos <span class=\"gradient-text\">Destacados</span>",
     "projects.viewGithub": "Ver repositorio en GitHub",
+    "projects.uponRequest": "Detalles bajo consulta",
 
     "filter.all": "Todos",
     "filter.bi": "Datos y BI",
@@ -547,10 +558,14 @@ const translations = {
     "p.motoar.awardDate": "Premiado · Jul/2026",
 
     "p.pln.title": "Sistema RAG Multi-Agente, Búsqueda Vectorial y NLP",
-    "p.pln.desc": "Aplicación web de <strong>RAG y Chat Multi-Agente</strong> con búsqueda vectorial densa y auditoría de citas en <strong>Qdrant</strong> (UMAP), orquestación <strong>n8n</strong> con memoria en <strong>PostgreSQL</strong>, <strong>LangChain</strong>, OpenAI/Gemini y NER en portugués (<strong>GLiNER + BERTimbau</strong> y spaCy) en <strong>Docker Compose</strong>.",
+    "p.pln.desc": "Aplicación de <strong>RAG y Chat Multi-Agente</strong> con almacenamiento en <strong>MinIO</strong>, búsqueda vectorial densa y auditoría de citas en <strong>Qdrant</strong> (UMAP), orquestación <strong>n8n</strong> con memoria en <strong>PostgreSQL</strong>, <strong>LangChain</strong>, OpenAI/Gemini y NER en portugués (<strong>GLiNER + BERTimbau</strong> y spaCy) en <strong>Docker Compose</strong>.",
 
-    "p.docx.title": "API de Rellenado de DOCX (FastAPI + Docker)",
-    "p.docx.desc": "API REST de producción en <strong>FastAPI</strong> y <strong>Pydantic</strong> que extrae marcadores <code>{campo}</code> de documentos Word (párrafos, tablas anidadas, encabezados y pies de página) y los rellena en memoria vía JSON <strong>preservando el 100% del formato original</strong>, con modo <code>strict</code> (HTTP 422) y Swagger.",
+    "p.forensic.status": "Seguridad e Integridad",
+    "p.forensic.title": "Herramienta de Pericia Forense para Conversaciones de WhatsApp",
+    "p.forensic.desc": "Solución creada para apoyar la <strong>pericia policial</strong> en la auditoría de conversaciones de WhatsApp, realizando análisis estructurado para detectar <strong>mensajes eliminados y alteraciones de contenido</strong>, con foco en integridad y trazabilidad de la información.",
+
+    "p.docx.title": "Automatización Documental — DOCX Filler y Formularios Dinámicos",
+    "p.docx.desc": "Motor de automatización que convierte archivos Word (<code>.docx</code>) en formularios estructurados para rellenado dinámico en memoria, <strong>preservando el 100% del formato original</strong>. API RESTful en <strong>FastAPI</strong> y <strong>Pydantic</strong> (validación estricta <code>HTTP 422</code>), Swagger y Docker.",
 
     "p.energy.title": "Análisis del Sector Energético — Dashboard (+55k)",
     "p.energy.desc": "Pipeline ETL en <strong>Python/Pandas</strong> con imputación por categoría y manejo de outliers con <strong>IQR</strong> sobre <strong>+55.000 registros</strong>. Dashboard interactivo en <strong>Streamlit/Plotly</strong> y salida estructurada lista para <strong>Power BI</strong>.",
@@ -560,9 +575,6 @@ const translations = {
 
     "p.nosql.title": "Laboratorios NoSQL y MLOps en Docker",
     "p.nosql.desc": "Arquitecturas en contenedores con <strong>Docker Compose</strong> integrando <strong>MongoDB, Redis, Cassandra y Neo4j</strong>, almacenamiento <strong>MinIO</strong>, APIs Flask y flujo de <strong>MLOps</strong> para serving y ciclo de vida de modelos de ML.",
-
-    "p.api.title": "API de Generación de Fichas D&D 5e (FastAPI)",
-    "p.api.desc": "API RESTful construida en <strong>FastAPI</strong> con esquemas de validación estructurada en <strong>JSON</strong> para generar fichas oficiales en PDF y automatizar el procesamiento documental.",
 
     "edu.eyebrow": "Base académica y logros",
     "edu.title": "Formación y <span class=\"gradient-text\">Certificaciones</span>",
